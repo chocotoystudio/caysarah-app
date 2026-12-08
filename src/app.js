@@ -2,6 +2,7 @@
 import { supabase } from "./supabase.js";
 import { newId } from "./store.js";
 import { MANUAL, PLAN_MANUAL } from "./manual.js";
+import { montarMapa, leerGPX, calcularRuta, fmtDur, PUERTO } from "./nav.js";
 
 let USER = {}, EQUIPO = { miembros: [], codigos: [] };
 const ROLES = { dueno: "Dueño", capitan: "Capitán", tripulacion: "Tripulación" };
@@ -36,6 +37,7 @@ function toast(t){const e=$("#toast");e.textContent=t;e.hidden=false;clearTimeou
 /* ================= íconos ================= */
 const I=(p,sw=1.8)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const ICON={
+  brujula:I('<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'),
   hoy:I('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'),
   viajes:I('<path d="M12 3v13"/><path d="M5 12a7 7 0 0 0 14 0"/><path d="M9 6h6"/><circle cx="12" cy="4" r="1"/><path d="M3 12h4M17 12h4"/>'),
   mant:I('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>'),
@@ -215,8 +217,8 @@ function vEnergiaTodo(){setTimeout(cargarVicD,0);const v=VICD.data;
   <p class="hint">Datos del portal VRM de Victron. Se actualizan cada 2 minutos con esta pantalla abierta, mientras el equipo del barco tenga internet.</p>`}
 
 /* ================= navegación ================= */
-const VIEWS=[["hoy","Hoy",ICON.hoy],["viajes","Viajes",ICON.viajes],["mant","Mantenimiento",ICON.mant],["fin","Finanzas",ICON.fin],["barco","Barco",ICON.barco],["log","Bitácora",ICON.log]];
-function navHTML(){return VIEWS.filter(v=>v[0]!=="fin"||ROL!=="tripulacion").map(([k,l,ic])=>`<button class="tab" data-view="${k}" ${view===k?'aria-current="page"':""}>${ic}<span>${k==="mant"?'<span class="lg">Mantenimiento</span><span class="sh">Mant.</span>':l}</span></button>`).join("")}
+const VIEWS=[["hoy","Hoy",ICON.hoy],["viajes","Viajes",ICON.viajes],["nav","Navegación",ICON.brujula],["mant","Mantenimiento",ICON.mant],["fin","Finanzas",ICON.fin],["barco","Barco",ICON.barco],["log","Bitácora",ICON.log]];
+function navHTML(){return VIEWS.filter(v=>v[0]!=="fin"||ROL!=="tripulacion").map(([k,l,ic])=>`<button class="tab" data-view="${k}" ${view===k?'aria-current="page"':""}>${ic}<span>${k==="mant"?'<span class="lg">Mantenimiento</span><span class="sh">Mant.</span>':k==="nav"?'<span class="lg">Navegación</span><span class="sh">Mapa</span>':l}</span></button>`).join("")}
 function go(v){if(!VIEWS.some(x=>x[0]===v)&&v!=="ajustes"&&v!=="energia")v="hoy";view=v;try{localStorage.setItem("cs2_view",v)}catch(e){}render();window.scrollTo({top:0})}
 
 /* ================= render ================= */
@@ -224,9 +226,10 @@ function render(){
   $("#tabbar").innerHTML=navHTML();
   $("#rail").innerHTML=navHTML()+`<button class="btn pri newbtn" data-act="sheet" ${db?"":"disabled"}>${I('<path d="M12 5v14M5 12h14"/>',2.2)}Registrar</button>`;
   const banner=(!STATUS.online?`<div class="offline">Sin señal. Todo lo que registres se guarda en el teléfono y se envía al volver la conexión${STATUS.pending?" ("+STATUS.pending+" pendientes)":""}.</div>`:"")+(STATUS.error?`<div class="offline">${esc(STATUS.error)}</div>`:"")+(S.ready&&!S.maquinas.length&&!S.viajes.length&&ROL!=="tripulacion"?`<div class="demo"><span><b>Bitácora nueva.</b> Empieza creando los motores y registrando las horas actuales.</span><button class="btn sm" data-act="start">Configurar el barco</button></div>`:"");
-  const V={hoy:vHoy,viajes:vViajes,mant:vMant,fin:vFin,barco:vBarco,log:vLog,ajustes:vAjustes,energia:vEnergiaTodo}[view]||vHoy;
+  const V={hoy:vHoy,viajes:vViajes,mant:vMant,fin:vFin,barco:vBarco,log:vLog,ajustes:vAjustes,energia:vEnergiaTodo,nav:vNav}[view]||vHoy;
   $("#main").innerHTML=`<div class="view">${banner}${S.ready?V():`<p class="empty">Cargando la bitácora…</p>`}</div>`;
   montarFondoHero();
+  if(view==="nav")setTimeout(navMontar,0);
   $("#fab").disabled=!db;
 }
 
@@ -296,6 +299,44 @@ function vViajes(){
         ${t.G.length?`<div class="scroll"><table class="t"><thead><tr><th>Fecha</th><th>Gasto</th><th class="n">Monto</th></tr></thead><tbody>${t.G.map(g=>`<tr><td>${fdateS(g.fecha)}</td><td>${esc(g.concepto)}<small>${esc([g.categoria,+g.litros?nf(g.litros)+" L":""].filter(Boolean).join(" · "))}</small></td><td class="n">${money2(g.monto)}</td></tr>`).join("")}</tbody></table></div>`:""}
       </details>
       ${db?`<div class="tacts"><button class="btn sm" data-act="fuel" data-vid="${esc(v.id)}">Combustible</button><button class="btn sm" data-act="gasto" data-vid="${esc(v.id)}">Gasto</button><button class="link" data-tedit="${esc(v.id)}">Editar</button><button class="link danger" data-del="viajes/${esc(v.id)}">Eliminar</button></div>`:""}</article>`}).join(""):`<div class="card"><p class="empty">No hay viajes en ${curY}. Toca «Nuevo zarpe» al salir: se guardan las horas de salida y todo lo que registres queda unido al viaje.</p></div>`}</div>`}
+
+/* ---------- NAVEGACIÓN ---------- */
+let NAV={sel:null,fondo:(()=>{try{return localStorage.getItem("cs2_navfondo")||"oceano"}catch(e){return "oceano"}})(),iso:true,sea:true};
+const conRuta=()=>X().viajes.filter(v=>v.ruta&&v.ruta.pts&&v.ruta.pts.length>1).sort((a,b)=>(b.zarpe||"").localeCompare(a.zarpe||""));
+function barcoPos(){const v=VIC.data;if(!v||!isFinite(v.lat)||!isFinite(v.lon))return null;return{lat:v.lat,lon:v.lon,rumbo:v.rumbo,texto:"Cay Sarah · "+(v.actualizado?hace(v.actualizado):"")}}
+function navMontar(){montarMapa({rutas:conRuta().map(v=>({id:v.id,pts:v.ruta.pts})),seleccion:NAV.sel,barco:barcoPos(),opciones:{fondo:NAV.fondo,iso:NAV.iso,sea:NAV.sea}})}
+document.addEventListener("nav:ruta",e=>{NAV.sel=e.detail;render()});
+function vNav(){setTimeout(cargarVic,0);
+  const yr=today().slice(0,4),VY=X().viajes.filter(v=>(v.zarpe||"").startsWith(yr));
+  const R=conRuta(),sel=X().viajes.find(v=>v.id===NAV.sel&&v.ruta),r=sel&&sel.ruta;
+  const mill=VY.reduce((a,v)=>a+(+(v.ruta&&v.ruta.nm)||+v.millas||0),0),durT=VY.reduce((a,v)=>a+(+(v.ruta&&v.ruta.dur)||0),0);
+  const b=barcoPos(),v=VIC.data;
+  const est=sel?`<section class="card navsel"><div class="ch"><div><h2 class="vt">${esc(ruta(sel))}</h2><p class="sub">${fdate(sel.zarpe)}${sel.llegada?" → "+fdate(sel.llegada):""} · ${esc(r.fuente||"GPX")}</p></div><button class="btn sm" data-navsel="">Ver todas</button></div>
+      <div class="navstats num"><div><span>Millas</span><b>${nf(r.nm,1)}</b></div><div><span>Navegando</span><b>${fmtDur(r.dur)}</b></div><div><span>Vel. promedio</span><b>${r.vavg?nf(r.vavg,1)+" kn":"—"}</b></div><div><span>Vel. máxima</span><b>${r.vmax?nf(r.vmax,1)+" kn":"—"}</b></div></div></section>`:"";
+  return `<div class="vh"><div><span class="eyebrow">Rutas · mapa náutico</span><h1>Navegación</h1><p>Recorridos de cada viaje sobre la carta, con millas y tiempos.</p></div></div>
+  <div class="kpis num"><div class="kpi"><span>Millas ${yr}</span><b class="disp">${nf(mill,0)}</b><small>${VY.length} viajes</small></div><div class="kpi"><span>Tiempo navegando</span><b class="disp">${durT?fmtDur(durT):"—"}</b><small>De las rutas grabadas</small></div>
+    <div class="kpi"><span>Rutas guardadas</span><b class="disp">${R.length}</b><small>De ${X().viajes.length} viajes</small></div><div class="kpi"><span>Posición del barco</span><b>${b?(b.lat>=0?nf(b.lat,4)+"° N":nf(-b.lat,4)+"° S"):"Sin GPS"}</b><small>${b?(b.lon<0?nf(-b.lon,4)+"° O":nf(b.lon,4)+"° E")+(v&&v.velocidad!=null?" · "+nf(v.velocidad,1)+" kn":""):"Al conectar un GPS al Victron"}</small></div></div>
+  <section class="card navcard"><div class="navbar">
+      <div class="seg" role="group" aria-label="Fondo del mapa">${[["oceano","Carta"],["profundidad","Profundidad"],["calles","Costa"]].map(([k,l])=>`<button class="${NAV.fondo===k?"on":""}" data-navfondo="${k}">${l}</button>`).join("")}</div>
+      <label class="chk"><input type="checkbox" data-naviso ${NAV.iso?"checked":""}> Isobatas</label><label class="chk"><input type="checkbox" data-navsea ${NAV.sea?"checked":""}> Boyas y faros</label></div>
+    <div id="navmap" class="navmap"></div>
+    <p class="hint">Cartas de referencia, no aptas para navegar. Para navegar usa el plotter Raymarine.</p></section>
+  ${est}
+  <section class="card"><div class="ch"><div><h2 class="vt">Viajes y rutas</h2><p class="sub">Agrega la ruta exportada en GPX desde Navionics, ActiveCaptain o el plotter</p></div></div>
+    <div class="navlist">${X().viajes.length?[...X().viajes].sort((a,b)=>(b.zarpe||"").localeCompare(a.zarpe||"")).slice(0,40).map(t=>{const rr=t.ruta;return `<div class="navrow ${NAV.sel===t.id?"on":""}">
+      <button class="navrow-main" ${rr?`data-navsel="${esc(t.id)}"`:"disabled"}><b>${esc(ruta(t))}</b><span class="sub">${fdate(t.zarpe)} · ${rr?nf(rr.nm,1)+" mn · "+fmtDur(rr.dur):t.millas?nf(t.millas)+" mn (anotadas)":"sin ruta"}</span></button>
+      ${db?`<button class="btn sm" data-navgpx="${esc(t.id)}">${rr?"Cambiar ruta":"Agregar ruta"}</button>`:""}</div>`}).join(""):`<p class="empty">Aún no hay viajes. Crea un zarpe y luego agrega su ruta aquí.</p>`}</div></section>
+  <section class="card"><div class="ch"><h2 class="vt">Cómo pasar la ruta del capitán</h2></div>
+    <ol class="mlist"><li>En Navionics: Menú › Recorridos, abre el recorrido y toca Compartir › Exportar GPX. En ActiveCaptain: Datos de usuario › Recorridos › Compartir.</li><li>Guárdalo en Archivos (iPhone) o Descargas (Android).</li><li>Aquí, toca «Agregar ruta» en el viaje y elige el archivo. Las millas y el tiempo se calculan solos.</li></ol></section>`}
+function subirGPX(vid){const t=X().viajes.find(x=>x.id===vid);if(!t)return;
+  dialog("Ruta del viaje",[{hint:"Elige el archivo GPX del recorrido. Se guarda la ruta y se calculan millas, tiempo y velocidades."},{k:"file",l:"Archivo GPX",t:"file",acc:".gpx,application/gpx+xml,application/octet-stream,text/xml"}],{},
+    o=>{if(!o.file){toast("Elige el archivo GPX.");return}
+      safe(async()=>{const{pts}=leerGPX(await o.file.text());const r=calcularRuta(pts,"GPX");const p={ruta:r};if(!+t.millas)p.millas=Math.round(r.nm*10)/10;await patch("viajes",vid,p);NAV.sel=vid},"Ruta guardada")},"Guardar")}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-navfondo],[data-navsel],[data-navgpx]");if(!a)return;
+  if(a.dataset.navfondo){NAV.fondo=a.dataset.navfondo;try{localStorage.setItem("cs2_navfondo",NAV.fondo)}catch(x){}render()}
+  else if(a.dataset.navgpx)subirGPX(a.dataset.navgpx);
+  else if("navsel" in a.dataset){NAV.sel=a.dataset.navsel||null;render();if(NAV.sel)document.getElementById("navmap")?.scrollIntoView({behavior:"smooth",block:"center"})}});
+document.addEventListener("change",e=>{if(e.target.matches("[data-naviso]")){NAV.iso=e.target.checked;navMontar()}if(e.target.matches("[data-navsea]")){NAV.sea=e.target.checked;navMontar()}});
 
 /* ---------- MANTENIMIENTO ---------- */
 function vMant(){const w=curW,dd=new Date(w+"T00:00:00"),e=new Date(dd);e.setDate(e.getDate()+6);

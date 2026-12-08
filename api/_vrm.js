@@ -24,6 +24,9 @@ export function resumir(inst) {
     if (e.code === "tscn" && e.rawValue) (temps[e.instance] ||= {}).nombre = e.rawValue;
   }
   const red = val("from_to_grid") ?? val("ac_in");
+  // GPS (si hay un receptor conectado al GX)
+  const porDesc = (re) => num((ext.find((e) => re.test(e.description || "")) || {}).rawValue);
+  const lat = val("lt") ?? porDesc(/^latitude$/i), lon = val("lg") ?? porDesc(/^longitude$/i);
   const agl = by("Agl");
   return {
     site: inst.idSite,
@@ -41,13 +44,16 @@ export function resumir(inst) {
     sinMuelle: agl ? num(agl.rawValue) > 0 : null,
     alarmaBateriaBaja: by("ASoc") ? num(by("ASoc").rawValue) > 0 : null,
     alarmas: num(inst.num_alarms) || 0,
+    lat, lon,
+    velocidad: (() => { const ms = val("sp") ?? porDesc(/^speed$/i); return ms == null ? null : ms * 1.94384; })(),
+    rumbo: val("cs") ?? porDesc(/^course$/i),
     tanques: Object.values(tanques).filter((t) => t.nivel !== null && t.nivel !== undefined || t.litros !== null && t.litros !== undefined),
     temperaturas: Object.values(temps).filter((t) => t.valor !== null && t.valor !== undefined),
   };
 }
 
 // ---------- detalle: todos los datos de los equipos ----------
-const RUIDO = new Set(["guiHash", "cp", "decp", "rtt", "GUIv", "nr", "sk", "dem", "dea", "vrm", "gsu", "st", "tst", "tscn", "tcn", "lt", "lg"]);
+const RUIDO = new Set(["guiHash", "cp", "decp", "rtt", "GUIv", "nr", "sk", "dem", "dea", "vrm", "gsu", "st", "tst", "tscn", "tcn"]);
 const DISP = {
   "Battery Monitor": "Monitor de baterías", "VE.Bus System": "Inversor / cargador", "Solar Charger": "Cargador solar",
   Gateway: "Equipo GX", "System overview": "Sistema", Tank: "Tanque", "Temperature sensor": "Sensor de temperatura",

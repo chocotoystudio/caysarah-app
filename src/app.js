@@ -162,39 +162,69 @@ async function cargarVic(force){if(VIC.cargando||(!force&&Date.now()-VIC.t<12000
   try{const{data:{session}}=await supabase.auth.getSession();const r=await fetch("/api/victron",{headers:{Authorization:"Bearer "+((session||{}).access_token||"")}});
     const j=await r.json().catch(()=>({ok:false,error:"Sin respuesta del servidor"}));if(j.ok){VIC.data=j;VIC.err=""}else VIC.err=j.error||"No se pudo leer Victron"}
   catch(e){VIC.err="Sin conexión con Victron"}finally{VIC.cargando=false;if(view==="hoy")render()}}
-setInterval(()=>{if(view==="hoy"&&document.visibilityState==="visible")cargarVic()},120000);
+setInterval(()=>{if(document.visibilityState!=="visible")return;if(view==="hoy")cargarVic();if(view==="energia")cargarVicD()},120000);
+let VICD={data:null,err:"",t:0,cargando:false};
+async function cargarVicD(force){if(VICD.cargando||(!force&&Date.now()-VICD.t<120000))return;VICD.cargando=true;VICD.t=Date.now();
+  try{const{data:{session}}=await supabase.auth.getSession();const r=await fetch("/api/victron?detalle=1",{headers:{Authorization:"Bearer "+((session||{}).access_token||"")}});
+    const j=await r.json().catch(()=>({ok:false,error:"Sin respuesta del servidor"}));if(j.ok){VICD.data=j;VIC.data=j;VICD.err=""}else VICD.err=j.error||"No se pudo leer Victron"}
+  catch(e){VICD.err="Sin conexión con Victron"}finally{VICD.cargando=false;if(view==="energia"||view==="hoy")render()}}
 const hace=ms=>{const m=Math.round((Date.now()-ms)/60000);return m<2?"hace un momento":m<60?"hace "+m+" min":m<1440?"hace "+Math.round(m/60)+" h":"hace "+Math.round(m/1440)+(m<2880?" día":" días")};
 const EST_BAT={idle:"En reposo",charging:"Cargando",discharging:"Descargando"};
 const TANQUE={Fuel:"Combustible","Fresh water":"Agua dulce","Black water (sewage)":"Aguas negras","Black water":"Aguas negras","Waste water":"Aguas grises","Live well":"Vivero",Oil:"Aceite",Gasoline:"Gasolina",Diesel:"Diésel"};
 const vicViejo=v=>v&&v.actualizado&&Date.now()-v.actualizado>60*60000;
 function alertasVic(A){const v=VIC.data;if(!v)return;
-  if(vicViejo(v))A.push({o:1,c:"warn",t:"Victron sin conexión",d:"Último dato "+hace(v.actualizado)+". Revisa el internet del barco",e:"Energía",go:"hoy"});
-  else{if(v.soc!==null&&v.soc<50)A.push({o:v.soc<30?0:1,c:v.soc<30?"bad":"warn",t:"Baterías al "+nf(v.soc)+" %",d:(EST_BAT[v.estadoBateria]||v.estadoBateria||"")+(v.voltaje?" · "+nf(v.voltaje,2)+" V":""),e:"Energía",go:"hoy"});
-    if(v.sinMuelle)A.push({o:1,c:"warn",t:"Sin corriente del muelle",d:"El sistema reporta la entrada de puerto caída",e:"Energía",go:"hoy"});
-    if(v.alarmas>0)A.push({o:1,c:"warn",t:v.alarmas===1?"Una alarma en Victron":v.alarmas+" alarmas en Victron",d:"Revísalas en VRM",e:"Energía",go:"hoy"})}}
+  if(vicViejo(v))A.push({o:1,c:"warn",t:"Victron sin conexión",d:"Último dato "+hace(v.actualizado)+". Revisa el internet del barco",e:"Energía",go:"energia"});
+  else{if(v.soc!==null&&v.soc<50)A.push({o:v.soc<30?0:1,c:v.soc<30?"bad":"warn",t:"Baterías al "+nf(v.soc)+" %",d:(EST_BAT[v.estadoBateria]||v.estadoBateria||"")+(v.voltaje?" · "+nf(v.voltaje,2)+" V":""),e:"Energía",go:"energia"});
+    if(v.sinMuelle)A.push({o:1,c:"warn",t:"Sin corriente del muelle",d:"El sistema reporta la entrada de puerto caída",e:"Energía",go:"energia"});
+    if(v.alarmas>0)A.push({o:1,c:"warn",t:v.alarmas===1?"Una alarma en Victron":v.alarmas+" alarmas en Victron",d:"Revísalas en VRM",e:"Energía",go:"energia"})}}
 function vEnergia(){const v=VIC.data;
-  if(!v)return `<section class="card energia"><div class="ch"><div><h2>Energía</h2><p class="sub">Victron · Cay Sara</p></div></div><p class="empty">${esc(VIC.err||"Cargando datos del sistema…")}</p></section>`;
+  if(!v)return `<section class="card energia"><div class="ch"><div><h2 class="vt">Energía</h2><p class="sub">Victron · Cay Sara</p></div></div><p class="empty">${esc(VIC.err||"Cargando datos del sistema…")}</p></section>`;
   const viejo=vicViejo(v),soc=v.soc??0,cls=viejo?"":soc<30?"bad":soc<50?"warn":"ok";
   const W=x=>x===null||x===undefined?"—":nf(x)+" W";
   const stats=[["Voltaje",v.voltaje!==null?nf(v.voltaje,2)+" V":"—"],["Consumo",W(v.consumo)],["Muelle",v.sinMuelle?"Sin corriente":W(v.red)],["Solar",W(v.solar)]];
-  return `<section class="card energia"><div class="ch"><div><h2>Energía</h2><p class="sub">Victron · ${v.actualizado?"actualizado "+hace(v.actualizado):"sin fecha"}</p></div><span class="pill ${viejo?"warn":cls}">${viejo?"Sin conexión":esc(EST_BAT[v.estadoBateria]||v.estadoBateria||"Conectado")}</span></div>
+  return `<section class="card energia"><div class="ch"><div><h2 class="vt">${view==="energia"?"Ahora":"Energía"}</h2><p class="sub">Victron · ${v.actualizado?"actualizado "+hace(v.actualizado):"sin fecha"}</p></div><span class="pill ${viejo?"warn":cls}">${viejo?"Sin conexión":esc(EST_BAT[v.estadoBateria]||v.estadoBateria||"Conectado")}</span></div>
     <div class="soc ${viejo?"old":cls}"><b class="num">${v.soc!==null?nf(v.soc,1)+" %":"—"}</b><span>Baterías</span><i style="--p:${Math.max(0,Math.min(100,soc))}%"></i></div>
     <div class="stats num">${stats.map(([l,x])=>`<div><span>${l}</span><b>${esc(x)}</b></div>`).join("")}</div>
     ${v.tanques.length||v.temperaturas.length?`<div class="vtags">${v.tanques.map(t=>`<span>${esc(t.nombre||TANQUE[t.tipo]||t.tipo||"Tanque")}: ${t.nivel!=null?nf(t.nivel)+" %":""}${t.litros!=null?(t.nivel!=null?" · ":"")+nf(t.litros)+" L":""}</span>`).join("")}${v.temperaturas.map(t=>`<span>${esc(t.nombre||"Temperatura")}: ${nf(t.valor,1)} °C</span>`).join("")}</div>`:""}
     ${viejo?`<p class="hint">El equipo Victron del barco no envía datos ${hace(v.actualizado)}. Puede ser el wifi de la marina o el router.</p>`:""}
-    ${VIC.err?`<p class="hint">${esc(VIC.err)}</p>`:""}</section>`}
+    ${VIC.err?`<p class="hint">${esc(VIC.err)}</p>`:""}
+    ${view==="hoy"?`<button class="btn sm vmas" data-go="energia">Ver todos los datos</button>`:""}</section>`}
+/* gráfico de línea simple (SVG) para el historial */
+function linea(pts,{min,max,unidad,dec=0}){if(!pts||pts.length<2)return `<p class="empty">Sin historial en estos días.</p>`;
+  const W=600,H=140,P=6,xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),lo=min??Math.min(...ys),hi=max??Math.max(...ys),rg=(hi-lo)||1;
+  const X=t=>P+(t-x0)/((x1-x0)||1)*(W-2*P),Y=v=>H-P-(v-lo)/rg*(H-2*P);const d=pts.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join("");
+  const ult=pts[pts.length-1][1],mn=Math.min(...ys),mx=Math.max(...ys);
+  return `<svg class="vline" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Historial: mínimo ${nf(mn,dec)} ${unidad}, máximo ${nf(mx,dec)} ${unidad}"><path d="${d} L${X(x1)} ${H-P} L${X(x0)} ${H-P}Z" class="area"/><path d="${d}" class="ln"/></svg>
+    <div class="vleg num"><span>Mín. ${nf(mn,dec)} ${unidad}</span><span>Máx. ${nf(mx,dec)} ${unidad}</span><span>Último ${nf(ult,dec)} ${unidad}</span></div>`}
+const DIAS_C=["dom","lun","mar","mié","jue","vie","sáb"];
+function vEnergiaTodo(){setTimeout(cargarVicD,0);const v=VICD.data;
+  const head=`<div class="vh"><div><span class="eyebrow">Victron · Cay Sara</span><h1>Energía</h1></div><button class="btn sm" data-go="hoy">Volver a Hoy</button></div>`;
+  if(!v)return head+`<section class="card"><p class="empty">${esc(VICD.err||"Cargando todos los datos del sistema…")}</p></section>`;
+  const dias=v.dias||[],tot=k=>dias.reduce((a,d)=>a+(+d[k]||0),0);
+  return head+vEnergia()+`
+  ${(v.alarmasActivas||[]).length?`<section class="card"><div class="ch"><h2 class="vt">Alarmas activas</h2></div>${v.alarmasActivas.map(a=>`<div class="al warn"><i class="sev"></i><span>${esc(a)}</span></div>`).join("")}</section>`:""}
+  <div class="grid2">
+    <section class="card"><div class="ch"><div><h2 class="vt">Carga de baterías</h2><p class="sub">Últimos 7 días, por hora</p></div></div>${linea((v.historial||{}).soc,{min:0,max:100,unidad:"%"})}</section>
+    <section class="card"><div class="ch"><div><h2 class="vt">Voltaje</h2><p class="sub">Últimos 7 días, por hora</p></div></div>${linea((v.historial||{}).voltaje,{unidad:"V",dec:2})}</section>
+  </div>
+  <section class="card"><div class="ch"><div><h2 class="vt">Energía por día</h2><p class="sub">Últimos 7 días · kWh</p></div></div>
+    ${dias.length?`<div class="stats num vstats"><div><span>Consumo</span><b>${nf(tot("consumo"),1)} kWh</b></div><div><span>Del muelle</span><b>${nf(tot("muelle"),1)} kWh</b></div><div><span>Solar</span><b>${nf(tot("solar"),1)} kWh</b></div><div><span>Generador</span><b>${nf(tot("generador"),1)} kWh</b></div></div>
+    <table class="vtab num"><thead><tr><th>Día</th><th>Consumo</th><th>Muelle</th><th>Solar</th><th>Generador</th></tr></thead><tbody>${dias.map(d=>{const f=new Date(d.ts);return `<tr><td>${DIAS_C[f.getDay()]} ${f.getDate()}</td><td>${nf(d.consumo,2)}</td><td>${nf(d.muelle,2)}</td><td>${nf(d.solar,2)}</td><td>${nf(d.generador,2)}</td></tr>`}).join("")}</tbody></table>`:`<p class="empty">Sin registros de energía en estos días.</p>`}</section>
+  <div class="vdisp">${(v.dispositivos||[]).map(g=>`<section class="card"><div class="ch"><div><h2 class="vt">${esc(g.equipo)}</h2>${g.original&&g.original!==g.equipo?`<p class="sub">${esc(g.original)}${g.instancia?" · #"+esc(g.instancia):""}</p>`:g.instancia?`<p class="sub">#${esc(g.instancia)}</p>`:""}</div></div>
+    <dl class="info">${g.datos.map(x=>`<div><dt>${esc(x.d)}</dt><dd>${esc(x.v)}</dd></div>`).join("")}</dl></section>`).join("")}</div>
+  <p class="hint">Datos del portal VRM de Victron. Se actualizan cada 2 minutos con esta pantalla abierta, mientras el equipo del barco tenga internet.</p>`}
 
 /* ================= navegación ================= */
 const VIEWS=[["hoy","Hoy",ICON.hoy],["viajes","Viajes",ICON.viajes],["mant","Mantenimiento",ICON.mant],["fin","Finanzas",ICON.fin],["barco","Barco",ICON.barco],["log","Bitácora",ICON.log]];
 function navHTML(){return VIEWS.filter(v=>v[0]!=="fin"||ROL!=="tripulacion").map(([k,l,ic])=>`<button class="tab" data-view="${k}" ${view===k?'aria-current="page"':""}>${ic}<span>${k==="mant"?'<span class="lg">Mantenimiento</span><span class="sh">Mant.</span>':l}</span></button>`).join("")}
-function go(v){if(!VIEWS.some(x=>x[0]===v)&&v!=="ajustes")v="hoy";view=v;try{localStorage.setItem("cs2_view",v)}catch(e){}render();window.scrollTo({top:0})}
+function go(v){if(!VIEWS.some(x=>x[0]===v)&&v!=="ajustes"&&v!=="energia")v="hoy";view=v;try{localStorage.setItem("cs2_view",v)}catch(e){}render();window.scrollTo({top:0})}
 
 /* ================= render ================= */
 function render(){
   $("#tabbar").innerHTML=navHTML();
   $("#rail").innerHTML=navHTML()+`<button class="btn pri newbtn" data-act="sheet" ${db?"":"disabled"}>${I('<path d="M12 5v14M5 12h14"/>',2.2)}Registrar</button>`;
   const banner=(!STATUS.online?`<div class="offline">Sin señal. Todo lo que registres se guarda en el teléfono y se envía al volver la conexión${STATUS.pending?" ("+STATUS.pending+" pendientes)":""}.</div>`:"")+(STATUS.error?`<div class="offline">${esc(STATUS.error)}</div>`:"")+(S.ready&&!S.maquinas.length&&!S.viajes.length&&ROL!=="tripulacion"?`<div class="demo"><span><b>Bitácora nueva.</b> Empieza creando los motores y registrando las horas actuales.</span><button class="btn sm" data-act="start">Configurar el barco</button></div>`:"");
-  const V={hoy:vHoy,viajes:vViajes,mant:vMant,fin:vFin,barco:vBarco,log:vLog,ajustes:vAjustes}[view]||vHoy;
+  const V={hoy:vHoy,viajes:vViajes,mant:vMant,fin:vFin,barco:vBarco,log:vLog,ajustes:vAjustes,energia:vEnergiaTodo}[view]||vHoy;
   $("#main").innerHTML=`<div class="view">${banner}${S.ready?V():`<p class="empty">Cargando la bitácora…</p>`}</div>`;
   montarFondoHero();
   $("#fab").disabled=!db;

@@ -380,3 +380,18 @@ body.gate .top,body.gate .app,body.gate .tabbar,body.gate .fab{display:none}
 .energia .vtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .energia .vtags span{font-size:12.5px;padding:4px 10px;border-radius:99px;background:var(--line)}
 @media (max-width:520px){.energia .stats{grid-template-columns:repeat(2,1fr)}}
+/* títulos de energía con la tipografía de Cay Sarah */
+.card h2.vt{font-family:var(--display);font-weight:400;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.energia .vmas{margin-top:14px}
+.vline{width:100%;height:140px;display:block;margin-top:6px}
+.vline .ln{fill:none;stroke:var(--sea);stroke-width:2;vector-effect:non-scaling-stroke}
+.vline .area{fill:color-mix(in srgb,var(--sea) 14%,transparent);stroke:none}
+.vleg{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);margin-top:6px}
+.vstats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.vstats span{display:block;font-size:11.5px;color:var(--muted)}.vstats b{font-size:15px}
+.vtab{width:100%;border-collapse:collapse;font-size:13px}
+.vtab th{text-align:right;font-weight:600;color:var(--muted);font-size:11.5px;padding:6px 4px;border-bottom:1px solid var(--line)}
+.vtab td{text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}
+.vtab th:first-child,.vtab td:first-child{text-align:left}
+.vdisp{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+@media (max-width:520px){.vstats{grid-template-columns:repeat(2,1fr)}}

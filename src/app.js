@@ -152,8 +152,37 @@ function alerts(){const A=[];
   fijosMes(ym).filter(x=>!x.pago).forEach(({f})=>{const late=f.dia&&+f.dia<dd;A.push({o:late?1:2,c:late?"warn":"",t:"Por pagar: "+f.concepto,d:(f.monto?money(f.monto):"Monto por definir")+(f.dia?" · día "+f.dia:""),e:"Finanzas",go:"fin"})});
   const p=revProg(curWeekNow());p.mal.forEach(i=>A.push({o:1,c:"warn",t:"Revisión: "+i.texto,d:(revDoc(curWeekNow()).items[i.id]||{}).nota||"Marcado con atención",e:"Revisión",go:"mant"}));
   if(p.total&&p.done<p.total)A.push({o:3,c:"",t:"Revisión semanal: "+p.done+" de "+p.total,d:"Completa los puntos pendientes",e:"Revisión",go:"mant"});
+  alertasVic(A);
   X().entradas.filter(e=>e.tipo==="Novedad"&&!e.resuelta).forEach(e=>A.push({o:1,c:"warn",t:e.titulo,d:"Novedad abierta desde el "+fdate(e.fecha),e:"Novedad",go:"log"}));
   return A.sort((a,b)=>a.o-b.o)}
+
+/* ================= energía (Victron VRM, vía /api/victron) ================= */
+let VIC={data:null,err:"",t:0,cargando:false};
+async function cargarVic(force){if(VIC.cargando||(!force&&Date.now()-VIC.t<120000))return;VIC.cargando=true;VIC.t=Date.now();
+  try{const{data:{session}}=await supabase.auth.getSession();const r=await fetch("/api/victron",{headers:{Authorization:"Bearer "+((session||{}).access_token||"")}});
+    const j=await r.json().catch(()=>({ok:false,error:"Sin respuesta del servidor"}));if(j.ok){VIC.data=j;VIC.err=""}else VIC.err=j.error||"No se pudo leer Victron"}
+  catch(e){VIC.err="Sin conexión con Victron"}finally{VIC.cargando=false;if(view==="hoy")render()}}
+setInterval(()=>{if(view==="hoy"&&document.visibilityState==="visible")cargarVic()},120000);
+const hace=ms=>{const m=Math.round((Date.now()-ms)/60000);return m<2?"hace un momento":m<60?"hace "+m+" min":m<1440?"hace "+Math.round(m/60)+" h":"hace "+Math.round(m/1440)+(m<2880?" día":" días")};
+const EST_BAT={idle:"En reposo",charging:"Cargando",discharging:"Descargando"};
+const TANQUE={Fuel:"Combustible","Fresh water":"Agua dulce","Black water (sewage)":"Aguas negras","Black water":"Aguas negras","Waste water":"Aguas grises","Live well":"Vivero",Oil:"Aceite",Gasoline:"Gasolina",Diesel:"Diésel"};
+const vicViejo=v=>v&&v.actualizado&&Date.now()-v.actualizado>60*60000;
+function alertasVic(A){const v=VIC.data;if(!v)return;
+  if(vicViejo(v))A.push({o:1,c:"warn",t:"Victron sin conexión",d:"Último dato "+hace(v.actualizado)+". Revisa el internet del barco",e:"Energía",go:"hoy"});
+  else{if(v.soc!==null&&v.soc<50)A.push({o:v.soc<30?0:1,c:v.soc<30?"bad":"warn",t:"Baterías al "+nf(v.soc)+" %",d:(EST_BAT[v.estadoBateria]||v.estadoBateria||"")+(v.voltaje?" · "+nf(v.voltaje,2)+" V":""),e:"Energía",go:"hoy"});
+    if(v.sinMuelle)A.push({o:1,c:"warn",t:"Sin corriente del muelle",d:"El sistema reporta la entrada de puerto caída",e:"Energía",go:"hoy"});
+    if(v.alarmas>0)A.push({o:1,c:"warn",t:v.alarmas===1?"Una alarma en Victron":v.alarmas+" alarmas en Victron",d:"Revísalas en VRM",e:"Energía",go:"hoy"})}}
+function vEnergia(){const v=VIC.data;
+  if(!v)return `<section class="card energia"><div class="ch"><div><h2>Energía</h2><p class="sub">Victron · Cay Sara</p></div></div><p class="empty">${esc(VIC.err||"Cargando datos del sistema…")}</p></section>`;
+  const viejo=vicViejo(v),soc=v.soc??0,cls=viejo?"":soc<30?"bad":soc<50?"warn":"ok";
+  const W=x=>x===null||x===undefined?"—":nf(x)+" W";
+  const stats=[["Voltaje",v.voltaje!==null?nf(v.voltaje,2)+" V":"—"],["Consumo",W(v.consumo)],["Muelle",v.sinMuelle?"Sin corriente":W(v.red)],["Solar",W(v.solar)]];
+  return `<section class="card energia"><div class="ch"><div><h2>Energía</h2><p class="sub">Victron · ${v.actualizado?"actualizado "+hace(v.actualizado):"sin fecha"}</p></div><span class="pill ${viejo?"warn":cls}">${viejo?"Sin conexión":esc(EST_BAT[v.estadoBateria]||v.estadoBateria||"Conectado")}</span></div>
+    <div class="soc ${viejo?"old":cls}"><b class="num">${v.soc!==null?nf(v.soc,1)+" %":"—"}</b><span>Baterías</span><i style="--p:${Math.max(0,Math.min(100,soc))}%"></i></div>
+    <div class="stats num">${stats.map(([l,x])=>`<div><span>${l}</span><b>${esc(x)}</b></div>`).join("")}</div>
+    ${v.tanques.length||v.temperaturas.length?`<div class="vtags">${v.tanques.map(t=>`<span>${esc(t.nombre||TANQUE[t.tipo]||t.tipo||"Tanque")}: ${t.nivel!=null?nf(t.nivel)+" %":""}${t.litros!=null?(t.nivel!=null?" · ":"")+nf(t.litros)+" L":""}</span>`).join("")}${v.temperaturas.map(t=>`<span>${esc(t.nombre||"Temperatura")}: ${nf(t.valor,1)} °C</span>`).join("")}</div>`:""}
+    ${viejo?`<p class="hint">El equipo Victron del barco no envía datos ${hace(v.actualizado)}. Puede ser el wifi de la marina o el router.</p>`:""}
+    ${VIC.err?`<p class="hint">${esc(VIC.err)}</p>`:""}</section>`}
 
 /* ================= navegación ================= */
 const VIEWS=[["hoy","Hoy",ICON.hoy],["viajes","Viajes",ICON.viajes],["mant","Mantenimiento",ICON.mant],["fin","Finanzas",ICON.fin],["barco","Barco",ICON.barco],["log","Bitácora",ICON.log]];
@@ -184,7 +213,7 @@ function montarFondoHero(){const h=$("#main .hero");if(!h)return;
   h.classList.add("media");h.prepend(heroVid);if(heroVid.src&&heroVid.paused)heroVid.play().catch(()=>{})}
 
 /* ---------- HOY ---------- */
-function vHoy(){const ot=tripOpen()[0],b=X().barco||{};const d=new Date();
+function vHoy(){setTimeout(cargarVic,0);const ot=tripOpen()[0],b=X().barco||{};const d=new Date();
   let hero;
   if(ot){const t=tripStats(ot);hero=`<section class="hero"><div class="row"><div class="state"><span class="eyebrow">Navegando · día ${t.dias}</span><h2>${esc(ruta(ot))}</h2>
       <span class="meta">${esc(ot.tipo||"Viaje")}${ot.cliente?" · "+esc(ot.cliente):""}${ot.personas?" · "+esc(ot.personas)+" a bordo":""} · zarpe ${fdateS(ot.zarpe)}${ot.horaZarpe?" "+esc(ot.horaZarpe):""}</span></div>
@@ -201,6 +230,7 @@ function vHoy(){const ot=tripOpen()[0],b=X().barco||{};const d=new Date();
   const q=[["fuel",ICON.fuel,"Combustible","Litros y costo"],["gasto",ICON.gasto,"Gasto","Recibo o pago"],["wash",ICON.agua,"Lavado","Con hora de secado"],["nov",ICON.nov,"Novedad","Algo que revisar"]];
   return `<div class="vh"><div><span class="eyebrow">Capitán ${esc(b.capitan||"—")}</span><h1>${esc(b.nombre||"Hoy a bordo")}</h1></div></div>
   ${hero}
+  ${vEnergia()}
   ${db?`<div class="quick">${q.map(([k,ic,l,s])=>`<button class="qa" data-act="${k}">${ic}<span>${l}<small>${s}</small></span></button>`).join("")}</div>`:""}
   <div class="grid2">
     <section class="card"><div class="ch"><div><h2>Atención</h2><p class="sub">Lo más urgente primero</p></div><span class="pill ${A.filter(a=>a.c).length?"warn":"ok"}">${A.filter(a=>a.c).length||"Todo al día"}${A.filter(a=>a.c).length?" por atender":""}</span></div>

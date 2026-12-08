@@ -183,7 +183,7 @@ function vEnergia(){const v=VIC.data;
   const W=x=>x===null||x===undefined?"—":nf(x)+" W";
   const stats=[["Voltaje",v.voltaje!==null?nf(v.voltaje,2)+" V":"—"],["Consumo",W(v.consumo)],["Muelle",v.sinMuelle?"Sin corriente":W(v.red)],["Solar",W(v.solar)]];
   return `<section class="card energia"><div class="ch"><div><h2 class="vt">${view==="energia"?"Ahora":"Energía"}</h2><p class="sub">Victron · ${v.actualizado?"actualizado "+hace(v.actualizado):"sin fecha"}</p></div><span class="pill ${viejo?"warn":cls}">${viejo?"Sin conexión":esc(EST_BAT[v.estadoBateria]||v.estadoBateria||"Conectado")}</span></div>
-    <div class="soc ${viejo?"old":cls}"><b class="num">${v.soc!==null?nf(v.soc,1)+" %":"—"}</b><span>Baterías</span><i style="--p:${Math.max(0,Math.min(100,soc))}%"></i></div>
+    <div class="soc ${viejo?"old":cls}"><b class="num">${v.soc!==null?nf(v.soc,1)+"<small>%</small>":"—"}</b><span>Baterías</span><i style="--p:${Math.max(0,Math.min(100,soc))}%"></i></div>
     <div class="stats num">${stats.map(([l,x])=>`<div><span>${l}</span><b>${esc(x)}</b></div>`).join("")}</div>
     ${v.tanques.length||v.temperaturas.length?`<div class="vtags">${v.tanques.map(t=>`<span>${esc(t.nombre||TANQUE[t.tipo]||t.tipo||"Tanque")}: ${t.nivel!=null?nf(t.nivel)+" %":""}${t.litros!=null?(t.nivel!=null?" · ":"")+nf(t.litros)+" L":""}</span>`).join("")}${v.temperaturas.map(t=>`<span>${esc(t.nombre||"Temperatura")}: ${nf(t.valor,1)} °C</span>`).join("")}</div>`:""}
     ${viejo?`<p class="hint">El equipo Victron del barco no envía datos ${hace(v.actualizado)}. Puede ser el wifi de la marina o el router.</p>`:""}

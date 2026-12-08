@@ -370,7 +370,8 @@ body.gate .top,body.gate .app,body.gate .tabbar,body.gate .fab{display:none}
 
 /* energía (Victron) */
 .energia .soc{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:4px 10px;margin:4px 0 14px}
-.energia .soc b{font-size:34px;line-height:1;font-weight:800;letter-spacing:-.02em}
+.energia .soc b{font-family:var(--display);font-size:32px;line-height:1;font-weight:400;letter-spacing:.01em}
+.energia .soc b small{font-family:var(--body);font-size:15px;font-weight:700;color:var(--muted);margin-left:4px}
 .energia .soc span{color:var(--muted);font-size:13px}
 .energia .soc i{grid-column:1/-1;height:8px;border-radius:99px;background:var(--line);position:relative;overflow:hidden}
 .energia .soc i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:var(--ok,#2f8f6b);border-radius:inherit}
@@ -395,3 +396,6 @@ body.gate .top,body.gate .app,body.gate .tabbar,body.gate .fab{display:none}
 .vtab th:first-child,.vtab td:first-child{text-align:left}
 .vdisp{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 @media (max-width:520px){.vstats{grid-template-columns:repeat(2,1fr)}}
+
+/* números grandes con la tipografía de Cay Sarah */
+.hero .stats b{font-family:var(--display);font-weight:400;font-size:17px;letter-spacing:.01em}

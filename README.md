@@ -57,3 +57,7 @@ Ejecutar `supabase/migrations/0003_zarpe_piezas_planes.sql` **antes** de publica
 - Necesita la variable `VRM_TOKEN` en Vercel (Production): un token de acceso creado en VRM › Preferencias › Integraciones › Tokens de acceso. Nunca va en el código.
 - En **Hoy** aparece la tarjeta «Energía», que se actualiza cada 2 minutos con la app abierta.
 - Avisos en «Atención»: baterías por debajo de 50 % (crítico bajo 30 %), sin corriente del muelle, alarmas activas en Victron y equipo sin reportar por más de una hora.
+
+## Navegación
+
+Pantalla «Navegación» (pestaña Mapa en el celular): mapa náutico con Leaflet (Esri Ocean, batimetría EMODnet, isobatas GEBCO y marcas de OpenSeaMap), rutas de cada viaje y totales de millas y tiempo. Las rutas se importan en GPX (Navionics, ActiveCaptain, plotter) y se guardan simplificadas en `viajes.ruta` (migración 0004). Si el Victron tiene GPS, el barco aparece en el mapa con su posición.

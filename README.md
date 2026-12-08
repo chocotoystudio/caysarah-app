@@ -49,3 +49,11 @@ Ejecutar `supabase/migrations/0003_zarpe_piezas_planes.sql` **antes** de publica
 
 - **Barco › Manual del fabricante**: consulta rápida a bordo. «Completar ficha» llena solo los campos vacíos de la ficha técnica (eslora, manga, puntal, serial del casco, capacidad, combustible, agua).
 - **Mantenimiento › Sugeridos**: añade las tareas que pide el manual (prefiltro de combustible anual, purga del decantador, limpieza del tanque cada 5 años, inspección eléctrica cada 2 años, baterías, tomas de mar, dirección, cables, extinción fija, acero inoxidable), marcadas «Manual» y con la nota de lo que dice el manual.
+
+## Energía (Victron VRM)
+
+`api/victron.js` es una función de Vercel que lee la instalación del barco en VRM (por defecto 906190; se cambia con `VRM_SITE`) y devuelve batería, voltaje, consumo, muelle, solar, tanques, temperaturas y alarmas. Solo responde a miembros del barco con sesión de Supabase.
+
+- Necesita la variable `VRM_TOKEN` en Vercel (Production): un token de acceso creado en VRM › Preferencias › Integraciones › Tokens de acceso. Nunca va en el código.
+- En **Hoy** aparece la tarjeta «Energía», que se actualiza cada 2 minutos con la app abierta.
+- Avisos en «Atención»: baterías por debajo de 50 % (crítico bajo 30 %), sin corriente del muelle, alarmas activas en Victron y equipo sin reportar por más de una hora.

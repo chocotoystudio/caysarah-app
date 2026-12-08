@@ -367,3 +367,16 @@ body.gate .top,body.gate .app,body.gate .tabbar,body.gate .fab{display:none}
 .mdet{border-top:1px solid var(--line);padding:10px 0}
 .mdet summary{cursor:pointer;font-size:13px;font-weight:700}
 .mdet[open] summary{margin-bottom:8px}
+
+/* energía (Victron) */
+.energia .soc{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:4px 10px;margin:4px 0 14px}
+.energia .soc b{font-size:34px;line-height:1;font-weight:800;letter-spacing:-.02em}
+.energia .soc span{color:var(--muted);font-size:13px}
+.energia .soc i{grid-column:1/-1;height:8px;border-radius:99px;background:var(--line);position:relative;overflow:hidden}
+.energia .soc i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:var(--ok,#2f8f6b);border-radius:inherit}
+.energia .soc.old i::after{background:var(--muted)}.energia .soc.warn i::after{background:var(--warn,#c98a1b)}.energia .soc.bad i::after{background:var(--bad,#c0392b)}
+.energia .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.energia .stats span{display:block;font-size:11.5px;color:var(--muted)}.energia .stats b{font-size:15px}
+.energia .vtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.energia .vtags span{font-size:12.5px;padding:4px 10px;border-radius:99px;background:var(--line)}
+@media (max-width:520px){.energia .stats{grid-template-columns:repeat(2,1fr)}}

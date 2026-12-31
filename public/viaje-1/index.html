@@ -256,7 +256,7 @@ section{padding:clamp(64px,9vw,120px) 0 0}
 <section>
 <div class="wrap">
 <h2>El depósito de la proa</h2>
-<p class="lead">Un tanque flexible de reserva, la vejiga blanca que va amarrada sobre la cubierta de proa. Con él el barco carga unos 1.500 L de diésel en total.</p>
+<p class="lead">Un tanque flexible de reserva, la vejiga blanca que va amarrada sobre la cubierta de proa. Carga 500 L de diésel, aparte de los tanques propios del barco.</p>
 <div class="blad">
 <div class="iso">
 <svg viewBox="0 0 520 330" role="img" aria-label="Ilustración en perspectiva del tanque flexible de 500 litros sobre la cubierta de proa, con sus correas y la boca de llenado">
@@ -295,6 +295,7 @@ section{padding:clamp(64px,9vw,120px) 0 0}
 .prov{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);margin-top:34px;align-items:start}
 @media(max-width:860px){.prov{grid-template-columns:minmax(0,1fr)}}
 .pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+.pn>div:nth-child(3){grid-column:1/-1}
 .pn div{padding:20px 16px 18px 0;border-bottom:1px solid var(--line)}
 .pn div:nth-child(even){padding-left:18px;border-left:1px solid var(--line)}
 .pn b{display:block;font:800 clamp(52px,6vw,76px)/.9 "Big Shoulders Display",sans-serif}
@@ -309,18 +310,17 @@ section{padding:clamp(64px,9vw,120px) 0 0}
 </style>
 <section>
 <div class="wrap">
-<h2>Logística: llenos, sin sobrecargar</h2>
-<p class="lead">Se embarcó un 25 % menos de insumos de lo habitual para no saturar el catamarán, y aun así va a tope para unos 15 días en Los Roques. Se armaron neveras por todo el barco para el hielo y los frescos.</p>
+<h2>Logística a bordo</h2>
+<p class="lead">Los insumos a bordo alcanzan para aproximadamente 15 días en Los Roques. Se armaron neveras por todo el barco para el hielo y los frescos.</p>
 <div class="prov">
 <div class="pn">
-<div><b style="color:var(--t1)">+40</b><span>bolsas de hielo refrigeradas</span></div>
-<div><b>15</b><span>días de autonomía en Los Roques</span></div>
+<div><b style="color:var(--t1)">44</b><span>bolsas de hielo refrigeradas</span></div>
+<div><b>15</b><span>días aproximados de autonomía de insumos</span></div>
 <div><b>12</b><span>comidas diarias: 8 pasajeros y 4 tripulación</span></div>
-<div><b style="color:var(--t2)">−25 %</b><span>de insumos, para no cargar de más</span></div>
 </div>
 <div class="meals">
 <h3>12 comidas diarias</h3>
-<p style="margin:6px 0 0;color:var(--mute);font-size:15px">8 de pasajeros y 4 de tripulación, durante 15 días en Los Roques.</p>
+<p style="margin:6px 0 0;color:var(--mute);font-size:15px">8 de pasajeros y 4 de tripulación, durante unos 15 días en Los Roques.</p>
 <div class="mgrid" id="mgrid" role="img" aria-label="12 comidas diarias: 8 de pasajeros y 4 de tripulación"></div>
 <div class="mleg"><span><i></i>8 pasajeros</span><span><i class="c"></i>4 tripulación</span></div>
 

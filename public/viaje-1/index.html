@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viaje N.º 1 · Cay Sarah a Los Roques</title>
+<meta name="claude:search" content="Informe interactivo del primer viaje largo del catamarán Cay Sarah, de Puerto La Cruz a Los Roques por Cayo Herradura. Abre con el video de salida del muelle, una franja de cifras tipo bitácora y un mapa nocturno donde se recorre la travesía hora por hora o se reproduce sola. La pantalla de motores está redibujada como un instrumento digital con agujas de tanques, y siguen motores, energía y la bitácora completa en litros.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#05202B;--deep:#03161E;--panel:#0B2E3B;--line:#1A4655;--ink:#EEF5F5;--mute:#9DBDC4;--t1:#3FD3C2;--t2:#FF8A5C;--bab:#FF6F6F;--est:#5FE0A0;--glow:#7CF5E3}
+*{box-sizing:border-box;min-width:0}
+html{scrollbar-color:var(--line) var(--deep);accent-color:var(--t2)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+::selection{background:var(--t1);color:var(--deep)}
+h1,h2,h3{font-family:"Big Shoulders Display",Inter,sans-serif;font-weight:800;line-height:1;margin:0;letter-spacing:.005em}
+h2{font-size:clamp(40px,5.4vw,64px);text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+section{padding:clamp(64px,9vw,120px) 0 0}
+.lead{color:var(--mute);max-width:58ch;margin:14px 0 0;font-size:18px}
+:focus-visible{outline:3px solid var(--glow);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;min-height:min(92vh,900px);display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;background:var(--deep)}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.08) contrast(1.04)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,22,30,.6) 0%,rgba(3,22,30,0) 22%,rgba(3,22,30,.55) 42%,rgba(5,32,43,.94) 66%,var(--bg) 100%)}
+.hero>*{position:relative;z-index:1}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:clamp(18px,3vw,32px) clamp(18px,4vw,48px)}
+.top img{height:clamp(32px,3.6vw,46px);width:auto}
+.live{display:inline-flex;align-items:center;gap:10px;font:600 15px Inter,sans-serif;color:var(--ink);background:rgba(3,22,30,.55);border-radius:999px;padding:9px 16px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--t1);animation:ping 2.2s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(63,211,194,.7)}80%,100%{box-shadow:0 0 0 12px rgba(63,211,194,0)}}
+.htext{grid-row:3;max-width:1240px;width:100%;margin:0 auto;padding:0 clamp(18px,4vw,48px) clamp(30px,5vw,60px)}
+.htext h1{font-size:clamp(64px,11vw,150px);line-height:.88;text-transform:uppercase;max-width:9.5ch;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.htext h1 span{color:var(--t1)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:clamp(16px,1.8vw,19px);color:#D7E6E8}
+.meta b{font-weight:600;color:var(--ink)}
+.vctl{margin-top:22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.vbtn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(238,245,245,.28);background:rgba(3,22,30,.4);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer;transition:background .25s}
+.vbtn:hover{background:rgba(238,245,245,.14)}
+.vbtn svg{width:14px;height:14px}
+</style>
+<header class="hero">
+<video id="vid" autoplay muted loop playsinline poster="poster.jpg" aria-label="El Cay Sarah sale del muelle en los canales de Lechería"><source src="salida.mp4" type="video/mp4"></video>
+<div class="top"><img src="logo.png" alt="Cay Sarah"><span class="live"><i></i>Fondeados en Los Roques</span></div>
+<div class="htext">
+<h1>161 millas <span>hasta Los Roques</span></h1>
+<div class="meta"><span><b>Viaje N.º 1</b> del Cay Sarah</span><span>Puerto La Cruz → Cayo Herradura → Francisquí</span><span>29–30 dic 2026</span></div>
+<div class="vctl"><button class="vbtn" id="vbtn" type="button" aria-pressed="false"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="currentColor"/></svg><span>Pausar</span></button><span>Salida del muelle en Lechería</span></div>
+</div>
+</header>
+
+<style>
+.log{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+@media(max-width:820px){.log{grid-template-columns:repeat(3,minmax(0,1fr))}.log div:nth-child(3n+1){border-left:0}.log div:nth-child(n+4){border-top:1px solid var(--line)}}
+.log div{padding:22px 18px 20px;border-left:1px solid var(--line)}
+.log div:first-child{border-left:0}
+.log b{display:block;font:800 clamp(44px,5.4vw,68px)/.95 "Big Shoulders Display",sans-serif}
+.log b small{font-size:.42em;font-weight:700;margin-left:4px;color:var(--mute)}
+.log>div>span{display:block;margin-top:8px;font-size:15px;color:var(--mute)}
+</style>
+<div class="wrap" style="padding-top:8px">
+<div class="log" id="log"></div>
+</div>
+
+<style>
+.route{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:22px;margin-top:34px;align-items:stretch}
+@media(max-width:900px){.route{grid-template-columns:minmax(0,1fr)}}
+.chart{position:relative;border-radius:24px;overflow:hidden;background:#0A2A36;aspect-ratio:940/680;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.chart img,.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.chart text{font-family:Inter,sans-serif;fill:#D7E6E8}
+.lg{stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
+.drawn .lg{animation:draw 2.8s cubic-bezier(.16,1,.3,1) forwards}
+.drawn .lg2{animation-delay:1.2s}
+@keyframes draw{to{stroke-dashoffset:0}}
+#boat{transition:transform .6s cubic-bezier(.16,1,.3,1)}
+#boat .halo{animation:halo 2.4s ease-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes halo{0%{opacity:.5;transform:scale(.6)}100%{opacity:0;transform:scale(2.2)}}
+.ctl{display:flex;align-items:center;gap:14px;margin-top:16px}
+.play{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--t2);color:#2A0E04;cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(255,138,92,.6)}
+.play svg{width:18px;height:18px}
+.rng{flex:1}
+.rng input{width:100%;height:44px;margin:0}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.plot{background:var(--deep);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:6px;border:1px solid var(--line)}
+.plot .when{font:700 14px "JetBrains Mono",monospace;color:var(--t1)}
+.plot h3{font-size:clamp(34px,3.8vw,46px);text-transform:uppercase}
+.plot dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;margin:18px 0 0;background:var(--line);border-radius:14px;overflow:hidden}
+.plot dl div{background:var(--deep);padding:12px 14px}
+.plot dt{font-size:13px;color:var(--mute)}
+.plot dd{margin:2px 0 0;font:700 24px/1.1 "JetBrains Mono",monospace;color:var(--ink)}
+.plot .note{margin-top:16px;color:#D7E6E8;flex:1}
+.jump{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.jump button{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+.jump button:hover{background:var(--panel)}
+</style>
+<section id="ruta">
+<div class="wrap">
+<h2>La travesía, hora por hora</h2>
+<p class="lead">Cada punto es una anotación real de la bitácora del capitán. Desliza o dale a reproducir y el barco recorre la ruta.</p>
+<div class="route">
+<div>
+<div class="chart" id="chart">
+<img src="mapa.svg" alt="Carta del Caribe venezolano entre Puerto La Cruz, La Tortuga y Los Roques">
+<svg viewBox="0 0 940 680" role="img" aria-label="Ruta del viaje con el barco en la posición elegida">
+<polyline id="l1" class="lg" points="813.5,628.5 803.3,612.2 802.2,586.7 637.5,360.4 587.9,351 565,353.8 566.4,357.6" fill="none" stroke="#3FD3C2" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline id="l2" class="lg lg2" points="566.4,357.6 163.4,89.5 160,66.2 154.5,51.2 149,50.8 146.3,56.1" fill="none" stroke="#FF8A5C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#03161E" stroke="#EEF5F5" stroke-width="3"><circle cx="813.5" cy="628.5" r="7"/><circle cx="566.4" cy="357.6" r="7"/></g>
+<circle cx="146.3" cy="56.1" r="8" fill="#FF8A5C" stroke="#EEF5F5" stroke-width="3"/>
+<g font-weight="600" font-size="17"><text x="798" y="602" text-anchor="end">Puerto La Cruz</text><text x="588" y="334">Cayo Herradura</text><text x="174" y="44">Francisquí · Los Roques</text></g>
+<g font-size="14" fill="#9DBDC4"><text x="292" y="104" style="fill:#9DBDC4">La Orchila</text><text x="575" y="410" style="fill:#9DBDC4">La Tortuga</text><text x="792" y="92" style="fill:#9DBDC4">La Blanquilla</text></g>
+<text x="300" y="484" font-size="30" font-family="Big Shoulders Display" font-weight="700" letter-spacing="6" style="fill:#2D6474">MAR CARIBE</text>
+<g id="boat"><circle class="halo" r="12" fill="#EEF5F5"/><circle r="9" fill="#EEF5F5" stroke="#03161E" stroke-width="3"/></g>
+</svg>
+</div>
+<div class="ctl">
+<button class="play" id="play" type="button" aria-label="Reproducir la travesía"><svg viewBox="0 0 18 18" aria-hidden="true" id="pico"><path d="M4 2 L16 9 L4 16 Z" fill="currentColor"/></svg></button>
+<div class="rng"><label for="hr" style="position:absolute;left:-9999px">Momento del viaje</label><input type="range" id="hr" min="0" max="18" step="1" value="0">
+<div class="ticks"><span>29 dic · 13:30</span><span>noche en Herradura</span><span>30 dic · 16:00</span></div></div>
+</div>
+</div>
+<div class="plot" aria-live="polite">
+<div class="when" id="nw"></div>
+<h3 id="nt"></h3>
+<dl id="nd"></dl>
+<div class="note" id="nn"></div>
+<div class="jump"><button type="button" data-go="0" style="border-color:var(--t1)">Tramo 1</button><button type="button" data-go="8" style="border-color:var(--t2)">Tramo 2</button><button type="button" data-go="18">Llegada</button></div>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.legs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:34px;border-top:1px solid var(--line)}
+@media(max-width:760px){.legs{grid-template-columns:minmax(0,1fr)}}
+.leg{padding:28px clamp(0px,2vw,28px) 6px 0}
+.leg+.leg{border-left:1px solid var(--line);padding-left:clamp(18px,3vw,36px)}
+@media(max-width:760px){.leg+.leg{border-left:0;border-top:1px solid var(--line);padding-left:0}}
+.leg .tag{display:inline-block;font:700 14px "JetBrains Mono",monospace;color:var(--c)}
+.leg h3{font-size:clamp(34px,3.6vw,44px);text-transform:uppercase;margin-top:8px}
+.leg .from{color:var(--mute);margin-top:6px}
+.leg .nums{display:flex;gap:30px;flex-wrap:wrap;margin:22px 0 14px}
+.leg .nums b{display:block;font:800 44px/1 "Big Shoulders Display",sans-serif;color:var(--c)}
+.leg .nums small{color:var(--mute);font-size:14px}
+</style>
+<section>
+<div class="wrap">
+<h2>Dos tramos, dos días</h2>
+<div class="legs">
+<div class="leg" style="--c:var(--t1)">
+<span class="tag">29 DIC · 13:30 → 20:30</span>
+<h3>Tramo 1</h3>
+<div class="from">Canales de Puerto La Cruz → Cayo Herradura, La Tortuga</div>
+<div class="nums"><div><b>65 mn</b><small>en 7 horas</small></div><div><b>9,5–10,3</b><small>nudos a 2300 rpm</small></div><div><b>36 L/h</b><small>los dos motores</small></div></div>
+<p style="margin:0">Carga babor 64 % y estribor 54 %. Noche fondeados en Herradura, con los tanques en 78 % y 79 %.</p>
+</div>
+<div class="leg" style="--c:var(--t2)">
+<span class="tag">30 DIC · 06:00 → ~16:00</span>
+<h3>Tramo 2</h3>
+<div class="from">Cayo Herradura → Boca de Sebastopol → Francisquí</div>
+<div class="nums"><div><b>96 mn</b><small>en 10 horas</small></div><div><b>305°</b><small>rumbo</small></div><div><b>30–34 L/h</b><small>a 2010–2320 rpm</small></div></div>
+<p style="margin:0">Frente a La Orchila en la hora 6, entrada por Sebastopol a las 14:56 y llegada con unos 530 L. Todo el día sin planta eléctrica.</p>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.fuel{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;margin-top:34px;align-items:start}
+@media(max-width:900px){.fuel{grid-template-columns:minmax(0,1fr)}}
+.mfd{background:#020B0F;border-radius:30px;padding:14px;box-shadow:0 2px 0 #23414B inset,0 40px 70px -30px rgba(0,0,0,.8)}
+.scr{position:relative;background:#04141A;border-radius:18px;padding:16px 18px 12px;overflow:hidden;font-family:"JetBrains Mono",monospace}
+.scr::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px)}
+.sbar{display:flex;justify-content:space-between;font-size:12px;color:#6FA1AA;padding-bottom:10px;border-bottom:1px solid #12313A}
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:10px;align-items:center;padding:14px 0 8px}
+.ro{display:flex;flex-direction:column;gap:14px}
+.ro div{background:#071E26;border-radius:10px;padding:10px 12px}
+.ro small{display:block;font:500 11px Inter,sans-serif;color:#7FB0B8}
+.ro b{display:block;font-size:clamp(22px,2.6vw,32px);font-weight:700;color:#E8FBF8;line-height:1.1;margin-top:2px}
+.ro b i{font-style:normal;font-size:.5em;color:#7FB0B8;margin-left:3px}
+.ro .hot b{color:var(--glow);text-shadow:0 0 14px rgba(124,245,227,.35)}
+#gauge{width:100%;height:auto;display:block}
+.needle{transition:transform 1.8s cubic-bezier(.16,1,.3,1);transform-origin:150px 150px}
+.keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}
+.keys span{text-align:center;font:600 11px Inter,sans-serif;color:#7FB0B8;background:#071E26;border-radius:8px;padding:9px 2px}
+.keys span.on{background:#103844;color:#E8FBF8}
+.auto{display:flex;flex-direction:column;gap:18px}
+.auto .big{font:800 clamp(72px,9vw,120px)/.9 "Big Shoulders Display",sans-serif}
+.auto .big small{font-size:.38em;margin-left:6px;color:var(--mute)}
+.bar{display:flex;height:16px;border-radius:999px;overflow:hidden;background:var(--deep)}
+.bar i{display:block;height:100%}
+.bk{display:flex;justify-content:space-between;gap:12px;font-size:15px;flex-wrap:wrap}
+.bk span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:8px;background:var(--c);vertical-align:-1px}
+#tk{width:100%;height:auto;display:block}
+#tk text{font-family:Inter,sans-serif}
+</style>
+<section>
+<div class="wrap">
+<h2>Combustible: sobra para volver</h2>
+<p class="lead">La pantalla de motores al llegar a Francisquí, convertida a litros.</p>
+<div class="fuel">
+<div class="mfd" role="img" aria-label="Pantalla de motores a las 16:30 del 30 de diciembre: quedan unos 526 litros, tanque de babor 46 % y estribor 54 %, consumo medio unos 34 litros por hora y unos 3,4 litros por milla">
+<div class="scr" aria-hidden="true">
+<div class="sbar"><span>MOTORES · 2 × D4-225</span><span>30 DIC · 16:30</span></div>
+<div class="sgrid">
+<div class="ro"><div><small>Consumo ahora</small><b>0,0<i>L/h</i></b></div><div class="hot"><small>Quedan</small><b>526<i>L</i></b></div></div>
+<svg id="gauge" viewBox="0 0 300 200">
+<path d="M40 150 A110 110 0 0 1 260 150" fill="none" stroke="#12313A" stroke-width="16" stroke-linecap="round"/>
+<path id="arcB" d="M40 150 A110 110 0 0 1 260 150" fill="none" stroke="#FF6F6F" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" style="transition:stroke-dasharray 1.8s cubic-bezier(.16,1,.3,1)"/>
+<path id="arcE" d="M52 150 A98 98 0 0 1 248 150" fill="none" stroke="#5FE0A0" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" style="transition:stroke-dasharray 1.8s cubic-bezier(.16,1,.3,1)"/>
+<g fill="#7FB0B8" font-size="13" font-family="JetBrains Mono" text-anchor="middle"><text x="30" y="172">0</text><text x="72" y="70">25</text><text x="150" y="30">50</text><text x="228" y="70">75</text><text x="272" y="172">100</text></g>
+<g stroke="#2A5562" stroke-width="2"><line x1="150" y1="44" x2="150" y2="54"/><line x1="75" y1="75" x2="82" y2="82"/><line x1="225" y1="75" x2="218" y2="82"/></g>
+<line class="needle" id="nB" x1="150" y1="150" x2="150" y2="58" stroke="#FF6F6F" stroke-width="4" stroke-linecap="round" style="transform:rotate(-90deg)"/>
+<line class="needle" id="nE" x1="150" y1="150" x2="150" y2="66" stroke="#5FE0A0" stroke-width="4" stroke-linecap="round" style="transform:rotate(-90deg)"/>
+<circle cx="150" cy="150" r="9" fill="#04141A" stroke="#7FB0B8" stroke-width="3"/>
+<g font-family="JetBrains Mono" font-weight="700" font-size="17"><text x="118" y="190" fill="#FF6F6F">46</text><text x="160" y="190" fill="#5FE0A0">54</text><text x="146" y="190" fill="#7FB0B8" font-size="12">%</text></g>
+</svg>
+<div class="ro"><div><small>Consumo medio</small><b>34<i>L/h</i></b></div><div><small>Por milla</small><b>3,4<i>L</i></b></div></div>
+</div>
+<div class="keys"><span>Waypoints</span><span>Info</span><span class="on">Combustible</span><span>Menú</span><span>Marcar</span></div>
+</div>
+</div>
+<div class="auto">
+<div><div style="color:var(--mute)">Autonomía en Los Roques</div><div class="big">1.025<small>L</small></div></div>
+<p style="margin:0">Unos 525 L en los tanques más 500 L de diésel de reserva en el depósito de la proa. A 34 L/h son unas 30 horas de motor.</p>
+<div class="bar" role="img" aria-label="El regreso usa unos 570 de los 1.025 litros"><i style="width:55.6%;background:var(--t2)"></i><i style="flex:1;background:var(--t1)"></i></div>
+<div class="bk"><span style="--c:var(--t2)">Regreso a PLC ≈570 L</span><span style="--c:var(--t1)">Sobran ≈455 L</span></div>
+<div style="background:var(--deep);border:1px solid var(--line);border-radius:22px;padding:20px 18px 14px;margin-top:6px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><h3 style="font-size:28px;text-transform:uppercase">Nivel de los tanques</h3><div style="display:flex;gap:16px;font-size:14px"><span style="color:var(--bab)">● Babor</span><span style="color:var(--est)">● Estribor</span></div></div>
+<svg id="tk" viewBox="-44 0 770 252" role="img" aria-label="Babor baja de 98 % a 78 % en el tramo 1 y de 70 % a 47 % en el tramo 2; estribor de 89 % a 79 % y de 76 % a 52 %"></svg>
+<p style="font-size:13px;color:var(--mute);margin:6px 0 0">Lecturas del indicador anotadas en la bitácora · tanques de 2 × 550 L</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.blad{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:34px;align-items:center}
+@media(max-width:860px){.blad{grid-template-columns:minmax(0,1fr)}}
+.iso{position:relative}
+.iso svg{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.iso figure{position:absolute;right:0;bottom:-18px;margin:0;width:min(34%,190px);border-radius:14px;overflow:hidden;box-shadow:0 18px 40px -12px rgba(0,0,0,.7);border:3px solid var(--deep)}
+.iso figure img{display:block;width:100%;aspect-ratio:394/192;object-fit:cover}
+.iso figcaption{background:var(--deep);font-size:12px;color:var(--mute);padding:6px 10px}
+.spec{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.spec li{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.spec b{font:800 26px/1 "Big Shoulders Display",sans-serif;color:var(--t1)}
+.spec span{color:#D7E6E8}
+</style>
+<section>
+<div class="wrap">
+<h2>El depósito de la proa</h2>
+<p class="lead">Un tanque flexible de reserva, la vejiga blanca que va amarrada sobre la cubierta de proa. Con él el barco carga unos 1.500 L de diésel en total.</p>
+<div class="blad">
+<div class="iso">
+<svg viewBox="0 0 520 330" role="img" aria-label="Ilustración en perspectiva del tanque flexible de 500 litros sobre la cubierta de proa, con sus correas y la boca de llenado">
+<defs>
+<radialGradient id="pt" cx="42%" cy="34%" r="70%"><stop offset="0" stop-color="#FBFAF6"/><stop offset=".55" stop-color="#E3DED3"/><stop offset="1" stop-color="#B9B2A4"/></radialGradient>
+<linearGradient id="ps" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9C2B4"/><stop offset="1" stop-color="#8E877A"/></linearGradient>
+<linearGradient id="dk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#123C4A"/><stop offset="1" stop-color="#0A2A36"/></linearGradient>
+</defs>
+<path d="M40 214 L262 98 L490 214 L268 322 Z" fill="url(#dk)" stroke="#1F5566" stroke-width="2"/>
+<g stroke="#174B5A" stroke-width="1.2"><path d="M96 185 L318 302"/><path d="M152 156 L374 274"/><path d="M208 127 L430 245"/></g>
+<ellipse cx="266" cy="246" rx="170" ry="52" fill="#020B0F" opacity=".55"/>
+<path d="M104 204 C104 236 228 292 266 292 C304 292 428 238 428 206 L428 196 C428 228 304 282 266 282 C228 282 104 228 104 196 Z" fill="url(#ps)"/>
+<path d="M104 196 C104 160 228 108 266 108 C304 108 428 158 428 196 C428 228 304 282 266 282 C228 282 104 228 104 196 Z" fill="url(#pt)"/>
+<path d="M150 172 C196 150 238 136 266 132" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+<g fill="none" stroke="#2B2B2B" stroke-width="5" stroke-linecap="round"><path d="M172 150 C220 182 236 250 214 276"/><path d="M318 132 C350 170 352 236 318 268"/></g>
+<g fill="none" stroke="#6E6656" stroke-width="2" opacity=".6"><path d="M128 210 C180 236 230 256 266 258"/><path d="M300 254 C340 246 380 228 404 210"/></g>
+<ellipse cx="380" cy="178" rx="16" ry="8" fill="#3A3A3A"/><rect x="372" y="162" width="16" height="16" rx="3" fill="#4A4A4A"/><ellipse cx="380" cy="162" rx="8" ry="4" fill="#6A6A6A"/>
+<path d="M388 170 C430 160 452 186 470 206" fill="none" stroke="#1F1F1F" stroke-width="5" stroke-linecap="round"/>
+<g font-family="Inter" font-size="13" font-weight="600" fill="#D7E6E8"><text x="420" y="134">Boca de llenado</text><text x="110" y="122">Correas de amarre</text><text x="40" y="270" fill="#9DBDC4">Cubierta de proa</text></g>
+<g stroke="#9DBDC4" stroke-width="1"><line x1="476" y1="138" x2="390" y2="160"/><line x1="200" y1="126" x2="196" y2="156"/></g>
+</svg>
+<figure><img src="deposito.jpg" alt="Foto del tanque blanco de reserva amarrado en la proa del Cay Sarah"><figcaption>Foto de Carlos, a bordo</figcaption></figure>
+</div>
+<ul class="spec">
+<li><b>500 L</b><span>de diésel de reserva, aparte de los tanques del barco</span></li>
+<li><b>≈420 kg</b><span>lleno, porque el diésel pesa unos 0,84 kg por litro. Es cerca de una sexta parte de la carga máxima del Aquila 44 (2.635 kg)</span></li>
+<li><b>Tela + TPU</b><span>poliuretano termoplástico soldado por alta frecuencia: liviano, no se corroe y se dobla cuando está vacío</span></li>
+<li><b>Se amolda</b><span>toma la forma del espacio donde va; por eso se ve como un bulto sobre la cubierta</span></li>
+<li><b>Para la estadía</b><span>da margen para moverse en Los Roques y volver sin buscar combustible</span></li>
+</ul>
+</div>
+</div>
+</section>
+
+<style>
+.prov{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);margin-top:34px;align-items:start}
+@media(max-width:860px){.prov{grid-template-columns:minmax(0,1fr)}}
+.pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+.pn div{padding:20px 16px 18px 0;border-bottom:1px solid var(--line)}
+.pn div:nth-child(even){padding-left:18px;border-left:1px solid var(--line)}
+.pn b{display:block;font:800 clamp(52px,6vw,76px)/.9 "Big Shoulders Display",sans-serif}
+.pn span{display:block;margin-top:8px;color:var(--mute);font-size:15px}
+.meals{background:var(--deep);border:1px solid var(--line);border-radius:24px;padding:24px}
+.meals h3{font-size:30px;text-transform:uppercase}
+.mgrid{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:5px;margin:18px 0 10px}
+.mgrid i{aspect-ratio:1;border-radius:50%;background:var(--t1);opacity:.9}
+.mdays{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+</style>
+<section>
+<div class="wrap">
+<h2>Logística: llenos, sin sobrecargar</h2>
+<p class="lead">Se embarcó un 25 % menos de insumos de lo habitual para no saturar el catamarán, y aun así va a tope para unos 15 días en Los Roques. Se armaron neveras por todo el barco para el hielo y los frescos.</p>
+<div class="prov">
+<div class="pn">
+<div><b style="color:var(--t1)">+40</b><span>bolsas de hielo refrigeradas</span></div>
+<div><b>15</b><span>días de autonomía en Los Roques</span></div>
+<div><b>12</b><span>comidas al día, en promedio</span></div>
+<div><b style="color:var(--t2)">−25 %</b><span>de insumos, para no cargar de más</span></div>
+</div>
+<div class="meals">
+<h3>180 comidas planificadas</h3>
+<p style="margin:6px 0 0;color:var(--mute);font-size:15px">Cada columna es un día en Los Roques; cada punto, una comida.</p>
+<div class="mgrid" id="mgrid" role="img" aria-label="15 días por 12 comidas al día, 180 comidas"></div>
+<div class="mdays"><span>Día 1</span><span>Día 8</span><span>Día 15</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.sys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:34px}
+@media(max-width:820px){.sys{grid-template-columns:minmax(0,1fr)}}
+.sys>div{background:var(--panel);border-radius:24px;padding:26px}
+.sys h3{font-size:30px;text-transform:uppercase}
+.sys dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 18px;margin:20px 0 0}
+@media(max-width:520px){.sys dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sys dt{font-size:14px;color:var(--mute)}
+.sys dd{margin:4px 0 0;font:800 clamp(26px,2.8vw,34px)/1 "Big Shoulders Display",sans-serif}
+.sys p{margin:18px 0 0;color:var(--mute);font-size:14px}
+</style>
+<section>
+<div class="wrap">
+<h2>Motores y energía a bordo</h2>
+<div class="sys">
+<div>
+<h3>Motores · 2 × Volvo Penta D4-225</h3>
+<dl><div><dt>RPM de crucero</dt><dd>2010–2320</dd></div><div><dt>Temperatura</dt><dd>85 °C</dd></div><div><dt>Novedades</dt><dd>Ninguna</dd></div><div><dt>Carga babor</dt><dd>45–64 %</dd></div><div><dt>Carga estribor</dt><dd>54–62 %</dd></div><div><dt>Planta el día 30</dt><dd>Apagada</dd></div></dl>
+</div>
+<div>
+<h3>Energía · Victron</h3>
+<dl><div><dt>Consumo 29 dic</dt><dd>13,9 kWh</dd></div><div><dt>Consumo 30 dic</dt><dd>9,8 kWh</dd></div><div><dt>Solar</dt><dd>3,4 kWh</dd></div><div><dt>Baterías</dt><dd>93–100 %</dd></div><div><dt>Entrada de AC</dt><dd>18,7 kWh</dd></div><div><dt>Alarmas</dt><dd>Ninguna</dd></div></dl>
+<p>Datos del portal VRM para el 29 y 30 de diciembre.</p>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.tabs{display:flex;gap:8px;margin:26px 0 16px;flex-wrap:wrap}
+.tabs button{min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--deep);border-color:var(--ink)}
+.scroll{overflow-x:auto;border-top:1px solid var(--line)}
+.blog{width:100%;border-collapse:collapse;font-size:16px}
+.blog th,.blog td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+.blog th{font-size:13px;font-weight:600;color:var(--mute)}
+.blog td{font-family:"JetBrains Mono",monospace;font-size:15px}
+.blog td:first-child{color:var(--t1);font-weight:700}
+.blog tr:hover td{background:rgba(63,211,194,.05)}
+</style>
+<section>
+<div class="wrap">
+<h2>Bitácora completa</h2>
+<div class="tabs" role="tablist"><button type="button" role="tab" id="tb1" aria-selected="true">Tramo 1 · 29 dic</button><button type="button" role="tab" id="tb2" aria-selected="false">Tramo 2 · 30 dic</button></div>
+<div class="scroll"><table class="blog"><thead><tr><th>Hora</th><th>Millas</th><th>Faltan</th><th>Nudos</th><th>RPM</th><th>Tanques B / E</th></tr></thead><tbody id="lb"></tbody></table></div>
+</div>
+</section>
+
+<footer class="wrap" style="padding-top:64px;padding-bottom:56px;color:var(--mute);font-size:14px;max-width:1240px">
+<img src="logo.png" alt="" style="height:30px;width:auto;opacity:.75;display:block;margin-bottom:18px">
+Fuentes: bitácora del capitán, app Cay Sarah, portal Victron VRM, manual del Aquila 44 y pantalla de motores Volvo Penta. Ruta trazada a partir de la bitácora, no es un recorrido GPS. El consumo total (≈570 L) es una estimación de unos 34 L/h durante 17 horas; los litros salen de convertir los galones de la pantalla.
+</footer>
+
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=v=>String(v).replace('.',',');
+const vid=document.getElementById('vid'),vb=document.getElementById('vbtn');
+const PAUSE='<svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="currentColor"/></svg><span>Pausar</span>',PLAY='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1 L12 7 L3 13 Z" fill="currentColor"/></svg><span>Ver video</span>';
+if(reduce){vid.removeAttribute('autoplay');vid.pause();vb.innerHTML=PLAY}
+vb.addEventListener('click',()=>{if(vid.paused){vid.play().catch(()=>{});vb.innerHTML=PAUSE;vb.setAttribute('aria-pressed','false')}else{vid.pause();vb.innerHTML=PLAY;vb.setAttribute('aria-pressed','true')}});
+
+const K=[[161,'mn','Distancia total'],[17,'h','Navegando'],[9.5,'nudos','Velocidad media'],[570,'L','Consumo estimado'],[526,'L','En tanques al llegar'],[85,'°C','Motores, estables']];
+const log=document.getElementById('log');
+log.innerHTML=K.map(([v,u,l])=>`<div><b><span class="c" data-v="${v}">${reduce?fmt(v):0}</span><small>${u}</small></b><span>${l}</span></div>`).join('');
+const once=(el,fn,th=.35)=>{if(reduce){fn();return}const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){fn();o.disconnect()}},{threshold:th});o.observe(el)};
+once(log,()=>{if(reduce)return;log.querySelectorAll('.c').forEach(el=>{const v=+el.dataset.v,d=v%1?1:0,t0=performance.now();const s=t=>{const p=Math.min(1,(t-t0)/1500),e=1-(1-p)**4;el.textContent=fmt((v*e).toFixed(d));if(p<1)requestAnimationFrame(s)};requestAnimationFrame(s)})});
+
+const L1=document.getElementById('l1'),L2=document.getElementById('l2'),ch=document.getElementById('chart');
+for(const l of[L1,L2])l.style.setProperty('--len',l.getTotalLength()+'px');
+if(reduce){for(const l of[L1,L2])l.style.strokeDashoffset=0}else once(ch,()=>ch.classList.add('drawn'));
+
+const P=[
+{d:'29 DIC',h:'13:30',leg:1,m:0,f:65,kn:'9,5',rpm:'2300',tk:'—',t:'Zarpe de los canales',n:'Salida del muelle en Lechería. Carga de motores 54 % y 64 %, 85 °C.'},
+{d:'29 DIC',h:'14:30',leg:1,m:9.5,f:57,kn:'9,5',rpm:'2300',tk:'—',t:'Hora 1',n:'Primeras 9,5 millas, todo estable.'},
+{d:'29 DIC',h:'15:30',leg:1,m:19.2,f:47,kn:'9,6',rpm:'2300',tk:'98 / 89',t:'Hora 2',n:'36 L/h entre los dos motores.'},
+{d:'29 DIC',h:'16:30',leg:1,m:27,f:38,kn:'9,8',rpm:'2300',tk:'—',t:'Hora 3',n:'«Lo demás igual», anota el capitán.'},
+{d:'29 DIC',h:'17:30',leg:1,m:37,f:28,kn:'—',rpm:'—',tk:'92 / 81',t:'Hora 4',n:'Quedan 902 L. Unos 145 L consumidos hasta aquí.'},
+{d:'29 DIC',h:'18:30',leg:1,m:47,f:19,kn:'10',rpm:'—',tk:'90 / 78',t:'Hora 5',n:'Ya a 10 nudos.'},
+{d:'29 DIC',h:'19:30',leg:1,m:59,f:9,kn:'10,3',rpm:'—',tk:'—',t:'Hora 6',n:'La velocidad más alta anotada del viaje.'},
+{d:'29 DIC',h:'20:30',leg:1,m:65,f:0,kn:'—',rpm:'—',tk:'78 / 79',t:'Cayo Herradura',n:'Fondeo nocturno en Herradura, La Tortuga.'},
+{d:'30 DIC',h:'06:00',leg:2,m:0,f:96,kn:'9,8',rpm:'2150',tk:'70 / 76',t:'Rumbo a Los Roques',n:'Rumbo 305°, llegada estimada a las 15:00, unos 30 L/h.'},
+{d:'30 DIC',h:'07:00',leg:2,m:9,f:87,kn:'—',rpm:'—',tk:'—',t:'Hora 1',n:'Nueve millas en la primera hora.'},
+{d:'30 DIC',h:'08:00',leg:2,m:18,f:78,kn:'9,8',rpm:'2010',tk:'70 / 73',t:'Hora 2',n:'Carga de motores 50 % y 55 %.'},
+{d:'30 DIC',h:'09:00',leg:2,m:27,f:69,kn:'9,8',rpm:'—',tk:'69 / 70',t:'Hora 3',n:'Ritmo constante de 9 a 10 millas por hora.'},
+{d:'30 DIC',h:'10:00',leg:2,m:37,f:59,kn:'9,9',rpm:'2010',tk:'66 / 68',t:'Hora 4',n:'Cerca de la mitad del camino.'},
+{d:'30 DIC',h:'11:00',leg:2,m:47,f:49,kn:'10',rpm:'—',tk:'—',t:'Hora 5',n:'A 10 nudos.'},
+{d:'30 DIC',h:'12:00',leg:2,m:57,f:39,kn:'10',rpm:'2150',tk:'61 / 63',t:'Frente a La Orchila',n:'Faltan 29 millas para Sebastopol.'},
+{d:'30 DIC',h:'13:00',leg:2,m:67,f:29,kn:'10',rpm:'—',tk:'—',t:'Hora 7',n:'19 millas para Sebastopol.'},
+{d:'30 DIC',h:'14:00',leg:2,m:77,f:19,kn:'10',rpm:'2150',tk:'56 / 58',t:'Hora 8',n:'Nueve millas para Sebastopol.'},
+{d:'30 DIC',h:'14:56',leg:2,m:86,f:10,kn:'10',rpm:'—',tk:'51 / 54',t:'Boca de Sebastopol',n:'Dentro de Los Roques, con unos 570 L a bordo.'},
+{d:'30 DIC',h:'16:00',leg:2,m:96,f:0,kn:'10',rpm:'2320',tk:'47 / 52',t:'Francisquí',n:'Unos 530 L en los tanques. Se navegó sin planta eléctrica. Sin novedad.'}];
+const boat=document.getElementById('boat'),hr=document.getElementById('hr');
+const nw=document.getElementById('nw'),nt=document.getElementById('nt'),nd=document.getElementById('nd'),nn=document.getElementById('nn');
+const show=i=>{const p=P[i],L=p.leg===1?L1:L2,pt=L.getPointAtLength(L.getTotalLength()*p.m/(p.leg===1?65:96));
+boat.setAttribute('transform',`translate(${pt.x.toFixed(1)},${pt.y.toFixed(1)})`);
+nw.textContent=`${p.d} · ${p.h} · TRAMO ${p.leg}`;nw.style.color=p.leg===1?'var(--t1)':'var(--t2)';
+nt.textContent=p.t;
+nd.innerHTML=[['Millas del tramo',fmt(p.m)],['Faltan',p.f+' mn'],['Velocidad',p.kn==='—'?'—':p.kn+' kn'],['RPM',p.rpm],['Tanques B / E',p.tk==='—'?'—':p.tk+' %'],['Hora',p.h]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+nn.textContent=p.n};
+hr.addEventListener('input',()=>{stop();show(+hr.value)});
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{stop();hr.value=b.dataset.go;show(+hr.value)}));
+const play=document.getElementById('play'),pico=document.getElementById('pico');let tm=null;
+const stop=()=>{if(tm){clearInterval(tm);tm=null;pico.innerHTML='<path d="M4 2 L16 9 L4 16 Z" fill="currentColor"/>';play.setAttribute('aria-label','Reproducir la travesía')}};
+play.addEventListener('click',()=>{if(tm){stop();return}if(+hr.value>=18)hr.value=0;show(+hr.value);pico.innerHTML='<rect x="3" y="2" width="4" height="14" rx="1" fill="currentColor"/><rect x="11" y="2" width="4" height="14" rx="1" fill="currentColor"/>';play.setAttribute('aria-label','Pausar la travesía');
+tm=setInterval(()=>{const v=+hr.value+1;if(v>18){stop();return}hr.value=v;show(v)},reduce?1400:900)});
+show(0);
+
+const g=document.getElementById('gauge'),setG=()=>{const a=v=>-90+v*1.8;
+document.getElementById('nB').style.transform=`rotate(${a(46)}deg)`;document.getElementById('nE').style.transform=`rotate(${a(54)}deg)`;
+document.getElementById('arcB').setAttribute('stroke-dasharray','46 100');document.getElementById('arcE').setAttribute('stroke-dasharray','54 100')};
+once(g,setG,.5);
+
+const tk=document.getElementById('tk'),x=t=>40+t*640/18,y=v=>20+(100-v)*3;
+const S=[['#FF6F6F','',[[2,98],[4,92],[5,90],[7,78]]],['#5FE0A0','8 5',[[2,89],[4,81],[5,78],[7,79]]],['#FF6F6F','',[[8,70],[10,70],[11,69],[12,66],[14,61],[16,56],[17,51],[18,47]]],['#5FE0A0','8 5',[[8,76],[10,73],[11,70],[12,68],[14,63],[16,58],[17,54],[18,52]]]];
+let h=[100,80,60,40].map(v=>`<line x1="40" x2="680" y1="${y(v)}" y2="${y(v)}" stroke="#1A4655"/><text x="30" y="${y(v)+5}" font-size="15" fill="#9DBDC4" text-anchor="end">${v} %</text>`).join('');
+h+=`<rect x="${x(7)}" y="14" width="${x(8)-x(7)}" height="190" fill="#0B2E3B"/><text x="${(x(7)+x(8))/2}" y="110" font-size="12" fill="#9DBDC4" text-anchor="middle" transform="rotate(-90 ${(x(7)+x(8))/2} 110)">noche</text>`;
+h+=[[0,'13:30','middle'],[7,'20:30','end'],[8,'06:00','start'],[13,'11:00','middle'],[18,'16:00','middle']].map(([t,l,a])=>`<text x="${x(t)}" y="234" font-size="15" fill="#9DBDC4" text-anchor="${a}">${l}</text>`).join('');
+h+=S.map(([c,d,p])=>`<polyline points="${p.map(([t,v])=>x(t)+','+y(v)).join(' ')}" fill="none" stroke="${c}" stroke-width="4" stroke-dasharray="${d}" stroke-linejoin="round" stroke-linecap="round"/>`).join('');
+h+=`<text x="${x(2)+12}" y="${y(98)-4}" font-size="16" font-weight="600" fill="#FF6F6F">98 %</text><text x="${x(2)-12}" y="${y(89)+5}" font-size="16" font-weight="600" fill="#5FE0A0" text-anchor="end">89 %</text><text x="${x(18)+10}" y="${y(47)+10}" font-size="16" font-weight="600" fill="#FF6F6F">47</text><text x="${x(18)+10}" y="${y(52)-2}" font-size="16" font-weight="600" fill="#5FE0A0">52</text>`;
+tk.innerHTML=h;
+
+document.getElementById('mgrid').innerHTML='<i></i>'.repeat(180);
+
+const R={1:P.filter(p=>p.leg===1).slice(1),2:P.filter(p=>p.leg===2)};
+const lb=document.getElementById('lb'),t1=document.getElementById('tb1'),t2=document.getElementById('tb2');
+const tab=n=>{t1.setAttribute('aria-selected',n===1);t2.setAttribute('aria-selected',n===2);
+lb.innerHTML=R[n].map(p=>`<tr><td>${p.h}</td><td>${fmt(p.m)}</td><td>${p.f||(n===1?'Llegada':'Francisquí')}</td><td>${p.kn}</td><td>${p.rpm}</td><td>${p.tk==='—'?'—':p.tk+' %'}</td></tr>`).join('')};
+t1.addEventListener('click',()=>tab(1));t2.addEventListener('click',()=>tab(2));tab(1);
+}
+</script>
+</body>
+</html>

@@ -173,6 +173,10 @@ section{padding:clamp(64px,9vw,120px) 0 0}
 <style>
 .fuel{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;margin-top:34px;align-items:start}
 @media(max-width:900px){.fuel{grid-template-columns:minmax(0,1fr)}}
+.mswitch{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.mswitch button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(238,245,245,.18);background:transparent;color:#EEF5F5;font:600 15px Manrope,sans-serif;cursor:pointer}
+.mswitch button[aria-pressed=true]{background:#EEF5F5;color:#04141A;border-color:#EEF5F5}
+.mswitch button:focus-visible{outline:2px solid #5FE0A0;outline-offset:2px}
 .mfd{background:#020B0F;border-radius:30px;padding:14px;box-shadow:0 2px 0 #23414B inset,0 40px 70px -30px rgba(0,0,0,.8)}
 .scr{position:relative;background:#04141A;border-radius:18px;padding:16px 18px 12px;overflow:hidden;font-family:"JetBrains Mono",monospace}
 .scr::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px)}
@@ -202,13 +206,14 @@ section{padding:clamp(64px,9vw,120px) 0 0}
 <section>
 <div class="wrap">
 <h2>Combustible: sobra para volver</h2>
-<p class="lead">La pantalla de motores al llegar a Francisquí, convertida a litros.</p>
+<p class="lead">La pantalla de motores con los tanques llenos y al llegar a Francisquí, convertida a litros.</p>
+<div class="mswitch" role="group" aria-label="Momento de la lectura"><button type="button" data-fm="full" aria-pressed="false">Tanques llenos · 19:03</button><button type="button" data-fm="arr" aria-pressed="true">Llegada · 30 dic 16:30</button></div>
 <div class="fuel">
-<div class="mfd" role="img" aria-label="Pantalla de motores a las 16:30 del 30 de diciembre: quedan unos 526 litros, tanque de babor 46 % y estribor 54 %, consumo medio unos 34 litros por hora y unos 3,4 litros por milla">
+<div class="mfd" id="mfd" role="img" aria-live="polite" aria-label="Pantalla de motores a las 16:30 del 30 de diciembre: quedan unos 526 litros, tanque de babor 46 % y estribor 54 %, consumo medio unos 34 litros por hora y unos 3,4 litros por milla">
 <div class="scr" aria-hidden="true">
-<div class="sbar"><span>MOTORES · VOLVO PENTA EVC</span><span>30 DIC · 16:30</span></div>
+<div class="sbar"><span>MOTORES · VOLVO PENTA EVC</span><span id="fm-when">30 DIC · 16:30</span></div>
 <div class="sgrid">
-<div class="ro"><div><small>Consumo ahora</small><b>0,0<i>L/h</i></b></div><div class="hot"><small>Quedan</small><b>526<i>L</i></b></div></div>
+<div class="ro"><div><small>Consumo ahora</small><b><span id="fm-now">1,5</span><i>L/h</i></b></div><div class="hot"><small>Quedan</small><b><span id="fm-left">526</span><i>L</i></b></div></div>
 <svg id="gauge" viewBox="0 0 300 200">
 <path d="M40 150 A110 110 0 0 1 260 150" fill="none" stroke="#12313A" stroke-width="16" stroke-linecap="round"/>
 <path id="arcB" d="M40 150 A110 110 0 0 1 260 150" fill="none" stroke="#FF6F6F" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" style="transition:stroke-dasharray 1.8s cubic-bezier(.16,1,.3,1)"/>
@@ -218,7 +223,7 @@ section{padding:clamp(64px,9vw,120px) 0 0}
 <line class="needle" id="nB" x1="150" y1="150" x2="150" y2="58" stroke="#FF6F6F" stroke-width="4" stroke-linecap="round" style="transform:rotate(-90deg)"/>
 <line class="needle" id="nE" x1="150" y1="150" x2="150" y2="66" stroke="#5FE0A0" stroke-width="4" stroke-linecap="round" style="transform:rotate(-90deg)"/>
 <circle cx="150" cy="150" r="9" fill="#04141A" stroke="#7FB0B8" stroke-width="3"/>
-<g font-family="JetBrains Mono" font-weight="700" font-size="17"><text x="118" y="190" fill="#FF6F6F">46</text><text x="160" y="190" fill="#5FE0A0">54</text><text x="146" y="190" fill="#7FB0B8" font-size="12">%</text></g>
+<g font-family="JetBrains Mono" font-weight="700" font-size="17"><text id="fm-b" x="118" y="190" fill="#FF6F6F">46</text><text id="fm-e" x="160" y="190" fill="#5FE0A0">54</text><text x="146" y="190" fill="#7FB0B8" font-size="12">%</text></g>
 </svg>
 <div class="ro"><div><small>Consumo medio</small><b>34<i>L/h</i></b></div><div><small>Por milla</small><b>3,4<i>L</i></b></div></div>
 </div>
@@ -437,10 +442,18 @@ play.addEventListener('click',()=>{if(tm){stop();return}if(+hr.value>=18)hr.valu
 tm=setInterval(()=>{const v=+hr.value+1;if(v>18){stop();return}hr.value=v;show(v)},reduce?1400:900)});
 show(0);
 
-const g=document.getElementById('gauge'),setG=()=>{const a=v=>-90+v*1.8;
-document.getElementById('nB').style.transform=`rotate(${a(46)}deg)`;document.getElementById('nE').style.transform=`rotate(${a(54)}deg)`;
-document.getElementById('arcB').setAttribute('stroke-dasharray','46 100');document.getElementById('arcE').setAttribute('stroke-dasharray','54 100')};
+const FM={full:{b:90,e:97,now:'0,0',left:'988',when:'TANQUES LLENOS · 19:03',aria:'Pantalla de motores a las 19:03 con los tanques llenos: unos 988 litros, tanque de babor 90 % y estribor 97 %, consumo medio unos 34 litros por hora y unos 3,4 litros por milla'},
+arr:{b:46,e:54,now:'1,5',left:'526',when:'30 DIC · 16:30',aria:document.getElementById('mfd').getAttribute('aria-label')}};
+let fmK='arr',gOn=false;
+const g=document.getElementById('gauge'),setG=()=>{gOn=true;const d=FM[fmK],a=v=>-90+v*1.8;
+document.getElementById('nB').style.transform=`rotate(${a(d.b)}deg)`;document.getElementById('nE').style.transform=`rotate(${a(d.e)}deg)`;
+document.getElementById('arcB').setAttribute('stroke-dasharray',d.b+' 100');document.getElementById('arcE').setAttribute('stroke-dasharray',d.e+' 100')};
 once(g,setG,.5);
+document.querySelectorAll('[data-fm]').forEach(btn=>btn.addEventListener('click',()=>{fmK=btn.dataset.fm;const d=FM[fmK];
+['now','left','when'].forEach(k=>document.getElementById('fm-'+k).textContent=d[k]);
+document.getElementById('fm-b').textContent=d.b;document.getElementById('fm-e').textContent=d.e;
+document.getElementById('mfd').setAttribute('aria-label',d.aria);
+document.querySelectorAll('[data-fm]').forEach(x=>x.setAttribute('aria-pressed',x===btn));if(gOn)setG()}));
 
 const tk=document.getElementById('tk'),x=t=>40+t*640/18,y=v=>20+(100-v)*3;
 const S=[['#FF6F6F','',[[2,98],[4,92],[5,90],[7,78]]],['#5FE0A0','8 5',[[2,89],[4,81],[5,78],[7,79]]],['#FF6F6F','',[[8,70],[10,70],[11,69],[12,66],[14,61],[16,56],[17,51],[18,47]]],['#5FE0A0','8 5',[[8,76],[10,73],[11,70],[12,68],[14,63],[16,58],[17,54],[18,52]]]];

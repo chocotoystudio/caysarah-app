@@ -50,7 +50,7 @@ section{padding-top:clamp(48px,7vw,88px)}
 <div class="hd">
 <div>
 <h1>Pantalla de motores</h1>
-<p>La pantalla del sistema Volvo Penta EVC en el puesto de mando. Muestra el combustible de los dos tanques y la computadora de viaje. Esta ficha usa la lectura de la llegada a Francisquí, el 30 de diciembre a las 16:30.</p>
+<p>La pantalla del sistema Volvo Penta EVC en el puesto de mando. Muestra el combustible de los dos tanques y la computadora de viaje. Esta ficha muestra dos lecturas: con los tanques llenos (19:03) y a la llegada a Francisquí (30 de diciembre, 16:30).</p>
 <div class="chips"><span class="chip" style="--c:var(--green)"><i></i>Observado en el barco</span><span class="chip" style="--c:var(--sand)"><i></i>Modelo por confirmar</span></div>
 </div>
 <dl class="facts">
@@ -91,24 +91,29 @@ section{padding-top:clamp(48px,7vw,88px)}
 <div class="wrap">
 <h2>La pantalla, tal como está</h2>
 <p style="color:var(--mute);max-width:60ch">Recreación vectorial fiel de la foto: mismos elementos, misma posición y los rótulos como aparecen, en galones. La conversión a litros va más abajo.</p>
-<div class="view" role="group" aria-label="Vista de la pantalla">
+<div class="view" role="group" aria-label="Momento de la lectura">
+<button type="button" data-m="full" aria-pressed="false">Tanques llenos · 19:03</button>
+<button type="button" data-m="arr" aria-pressed="true">Llegada · 16:30</button>
+</div>
+<div class="view" role="group" aria-label="Vista de la pantalla" style="margin-top:0">
 <button type="button" data-v="clean" aria-pressed="false">Recreación</button>
 <button type="button" data-v="numbered" aria-pressed="true">Con números</button>
 <button type="button" data-v="photo" aria-pressed="false">Foto original</button>
 </div>
 <div class="stage">
 <div class="bezel numbered" id="bez">
-<svg id="scr" viewBox="0 0 1000 560" role="img" aria-label="Recreación de la pantalla de motores Volvo Penta a las 16:30 del 30 de diciembre: tasa total 0,4 gal por hora, quedan 139 galones, tanques 46 y 54 por ciento, tasa media 9 gal por hora, 1,1 mpg y 377 horas para vaciar">
+<svg id="scr" aria-live="polite" viewBox="0 0 1000 560" role="img" aria-label="Recreación de la pantalla de motores Volvo Penta a las 16:30 del 30 de diciembre: tasa total 0,4 gal por hora, quedan 139 galones, tanques 46 y 54 por ciento, tasa media 9 gal por hora, 1,1 mpg y 377 horas para vaciar">
 <rect width="1000" height="560" fill="#1C2C33"/>
 <rect width="1000" height="560" fill="url(#vg)"/>
 <defs><radialGradient id="vg" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#2A3B42"/><stop offset="1" stop-color="#141F25"/></radialGradient></defs>
 <text x="40" y="44" fill="#C9D3D6" font-size="19" font-weight="700" letter-spacing="3">VOLVO PENTA</text>
-<g transform="translate(905 30)" fill="#E8EEF0"><path d="M2 16 C2 6 10 0 16 0 C22 0 30 6 30 16 Z"/><rect x="0" y="16" width="32" height="5" rx="2"/></g>
+<text id="s-clock" x="934" y="56" fill="#F2F5F6" font-size="28" font-weight="600" text-anchor="middle" style="display:none">19:03</text>
+<g id="s-icon" transform="translate(905 30)" fill="#E8EEF0"><path d="M2 16 C2 6 10 0 16 0 C22 0 30 6 30 16 Z"/><rect x="0" y="16" width="32" height="5" rx="2"/></g>
 <g fill="#AEBBC0" font-size="15"><text x="70" y="98">Tasa combus. total</text><text x="88" y="190">Con comb inst</text><text x="78" y="282">Distancia restante</text><text x="88" y="372">Combus. restan.</text></g>
-<g fill="#F2F5F6" font-weight="600"><text x="70" y="150" font-size="52">0.4</text><text x="160" y="128" font-size="22">gal</text><text x="190" y="150" font-size="20">/hr</text>
+<g fill="#F2F5F6" font-weight="600"><text id="s-rate" x="70" y="150" font-size="52">0.4</text><text x="160" y="128" font-size="22">gal</text><text x="190" y="150" font-size="20">/hr</text>
 <text x="70" y="232" font-size="34">-----</text><text x="190" y="232" font-size="20">mpg</text>
 <text x="70" y="330" font-size="34">------</text><text x="214" y="322" font-size="18">mi</text>
-<text x="70" y="432" font-size="64">139</text><text x="200" y="432" font-size="26">gal</text></g>
+<text id="s-fuel" x="70" y="432" font-size="64">139</text><text x="200" y="432" font-size="26">gal</text></g>
 <rect x="56" y="258" width="214" height="84" rx="6" fill="none" stroke="#3E5058"/>
 <rect x="56" y="350" width="214" height="98" rx="6" fill="none" stroke="#3E5058"/>
 <path d="M370.1 375 A150 150 0 1 1 629.9 375" fill="none" stroke="#11191D" stroke-width="26"/>
@@ -116,17 +121,17 @@ section{padding-top:clamp(48px,7vw,88px)}
 <g stroke="#11191D" stroke-width="4"><line x1="382.2" y1="368" x2="368.4" y2="376"/><line x1="382.2" y1="232" x2="368.4" y2="224"/><line x1="500" y1="164" x2="500" y2="148"/><line x1="617.8" y1="232" x2="631.6" y2="224"/><line x1="617.8" y1="368" x2="631.6" y2="376"/></g>
 <g fill="#F2F5F6" font-size="26" font-weight="600" text-anchor="middle"><text x="406" y="364">0</text><text x="410" y="254">25</text><text x="500" y="200">50</text><text x="592" y="254">75</text><text x="588" y="364">100</text></g>
 <g transform="translate(486 228)" fill="#C9D3D6"><rect x="0" y="0" width="20" height="30" rx="2"/><rect x="4" y="4" width="12" height="8" fill="#1C2C33"/><path d="M20 8 h6 v18 a3 3 0 0 1 -6 0" fill="none" stroke="#C9D3D6" stroke-width="3"/></g>
-<line x1="500" y1="300" x2="478.7" y2="173.8" stroke="#FF4D4D" stroke-width="6" stroke-linecap="round"/>
-<line x1="500" y1="300" x2="521.3" y2="173.8" stroke="#3EE07A" stroke-width="6" stroke-linecap="round"/>
+<line id="s-nr" x1="500" y1="300" x2="478.7" y2="173.8" stroke="#FF4D4D" stroke-width="6" stroke-linecap="round"/>
+<line id="s-ng" x1="500" y1="300" x2="521.3" y2="173.8" stroke="#3EE07A" stroke-width="6" stroke-linecap="round"/>
 <circle cx="500" cy="300" r="12" fill="#3A464B" stroke="#C9D3D6" stroke-width="3"/>
 <path d="M420 400 Q500 360 580 400 L580 450 L420 450 Z" fill="#141D22"/>
 <circle cx="456" cy="410" r="6" fill="#FF6A3D"/><circle cx="456" cy="438" r="6" fill="#3EE07A"/>
-<g fill="#F2F5F6" font-size="30" font-weight="600"><text x="474" y="421">46</text><text x="474" y="449">54</text></g>
+<g fill="#F2F5F6" font-size="30" font-weight="600"><text id="s-pr" x="474" y="421">46</text><text id="s-pg" x="474" y="449">54</text></g>
 <text x="500" y="476" fill="#C9D3D6" font-size="20" text-anchor="middle">%</text>
 <g fill="#AEBBC0" font-size="15"><text x="770" y="98">Tasa med comb</text><text x="770" y="190">Cons med comb</text><text x="780" y="282">Tiem. vaciado</text></g>
 <g fill="#F2F5F6" font-weight="600"><text x="790" y="150" font-size="56">9</text><text x="830" y="128" font-size="22">gal</text><text x="862" y="150" font-size="20">/hr</text>
 <text x="790" y="240" font-size="56">1.1</text><text x="890" y="240" font-size="22">mpg</text>
-<text x="770" y="330" font-size="54">377</text><text x="890" y="330" font-size="22">hrs</text></g>
+<text id="s-empty" x="770" y="330" font-size="54">377</text><text x="890" y="330" font-size="22">hrs</text></g>
 <rect x="756" y="258" width="200" height="88" rx="6" fill="none" stroke="#3E5058"/>
 <g><rect x="410" y="488" width="62" height="44" rx="5" fill="#46565C"/><path d="M448 498 L434 510 L448 522" fill="none" stroke="#F2F5F6" stroke-width="4"/>
 <rect x="476" y="488" width="48" height="44" rx="5" fill="#2E3A3F"/><g transform="translate(490 496)" fill="#C9D3D6"><rect x="0" y="0" width="14" height="22" rx="2"/><path d="M14 6 h4 v13 a2 2 0 0 1 -4 0" fill="none" stroke="#C9D3D6" stroke-width="2"/></g>
@@ -135,7 +140,7 @@ section{padding-top:clamp(48px,7vw,88px)}
 <rect x="8" y="540" width="120" height="20" fill="#2E3A3F"/>
 </g>
 <g transform="translate(0 -6)">
-<rect x="10" y="520" width="118" height="40" rx="4" fill="#2A363B"/><text x="69" y="548" fill="#F2F5F6" font-size="20" font-weight="700" text-anchor="middle">16:30</text>
+<rect x="10" y="520" width="118" height="40" rx="4" fill="#2A363B"/><text id="s-key" x="69" y="548" fill="#F2F5F6" font-size="20" font-weight="700" text-anchor="middle">16:30</text>
 <rect x="134" y="520" width="134" height="40" rx="4" fill="#3A474C"/><text x="201" y="547" fill="#F2F5F6" font-size="17" font-weight="600" text-anchor="middle">Waypoints</text>
 <rect x="274" y="520" width="134" height="40" rx="4" fill="#3A474C"/><text x="341" y="547" fill="#F2F5F6" font-size="17" font-weight="600" text-anchor="middle">Información</text>
 <rect x="414" y="520" width="164" height="40" rx="4" fill="#77878D"/><text x="496" y="547" fill="#FFFFFF" font-size="18" font-weight="700" text-anchor="middle">Inicio</text>
@@ -158,23 +163,23 @@ section{padding-top:clamp(48px,7vw,88px)}
 <g transform="translate(980 500)"><circle r="14" fill="#D6C29C"/><text y="5" fill="#0E1A2E">12</text></g>
 </g>
 </svg>
-<figure class="photo" style="margin:0"><img src="foto-1630.jpg" alt="Foto de la pantalla de motores Volvo Penta, 30 de diciembre a las 16:30, con reflejos del puesto de mando" loading="eager"></figure>
+<figure class="photo" style="margin:0"><img id="s-photo" src="foto-1630.jpg" alt="Foto de la pantalla de motores Volvo Penta, 30 de diciembre a las 16:30, con reflejos del puesto de mando" loading="eager"></figure>
 </div>
 <div class="glass legend">
 <h3 style="font-size:15px;text-transform:uppercase">Qué muestra cada parte</h3>
 <ol>
 <li><span class="n">1</span><div><b>Marca y estado</b><span>Rótulo de la pantalla e ícono de estado arriba a la derecha (su función no está confirmada).</span></div></li>
-<li><span class="n">2</span><div><b>Tasa de combustible total</b><span>Consumo instantáneo de los dos motores: 0.4 gal/h, con el barco ya parado.</span></div></li>
+<li><span class="n">2</span><div><b>Tasa de combustible total</b><span id="l2">Consumo instantáneo de los dos motores: 0.4 gal/h, con el barco ya parado.</span></div></li>
 <li><span class="n">3</span><div><b>Consumo instantáneo por distancia</b><span>Vacío: sin velocidad no se calcula.</span></div></li>
 <li><span class="n">4</span><div><b>Distancia restante</b><span>Vacía por la misma razón.</span></div></li>
-<li><span class="n">5</span><div><b>Combustible restante</b><span>139 gal en los tanques.</span></div></li>
+<li><span class="n">5</span><div><b>Combustible restante</b><span id="l5">139 gal en los tanques.</span></div></li>
 <li><span class="n">6</span><div><b>Nivel de los dos tanques</b><span>Aguja roja y aguja verde, de 0 a 100.</span></div></li>
-<li><span class="n">7</span><div><b>Nivel en porcentaje</b><span>Rojo 46 %, verde 54 %. Por la convención náutica, rojo sería babor y verde estribor: por confirmar.</span></div></li>
+<li><span class="n">7</span><div><b>Nivel en porcentaje</b><span id="l7">Rojo 46 %, verde 54 %. Por la convención náutica, rojo sería babor y verde estribor: por confirmar.</span></div></li>
 <li><span class="n">8</span><div><b>Tasa media de combustible</b><span>9 gal/h desde el último reinicio del viaje.</span></div></li>
 <li><span class="n">9</span><div><b>Consumo medio por distancia</b><span>1.1 mpg desde el último reinicio.</span></div></li>
-<li><span class="n">10</span><div><b>Tiempo hasta vaciar</b><span>377 h, calculado con la tasa instantánea (0.4 gal/h): solo vale con el barco parado.</span></div></li>
+<li><span class="n">10</span><div><b>Tiempo hasta vaciar</b><span id="l10">377 h, calculado con la tasa instantánea (0.4 gal/h): solo vale con el barco parado.</span></div></li>
 <li><span class="n">11</span><div><b>Páginas de la pantalla</b><span>Flechas para cambiar de página; el ícono indica la página de combustible.</span></div></li>
-<li><span class="n">12</span><div><b>Teclas inferiores</b><span>Hora, Waypoints, Información, Inicio (activa), Menú, Marcar y SOS.</span></div></li>
+<li><span class="n">12</span><div><b>Teclas inferiores</b><span id="l12">Hora, Waypoints, Información, Inicio (activa), Menú, Marcar y SOS.</span></div></li>
 </ol>
 <p class="note">Partes no visibles en las fotos: reverso, conexiones y etiqueta del modelo.</p>
 </div>
@@ -187,6 +192,8 @@ section{padding-top:clamp(48px,7vw,88px)}
 .conv th,.conv td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line)}
 .conv thead th{font-size:13px;font-weight:600;color:var(--mute);background:var(--solid)}
 .conv td.big{font:400 clamp(18px,2.2vw,24px)/1.2 Michroma,sans-serif;color:var(--sand)}
+.conv td.big{white-space:nowrap}
+.conv td.big small{display:block;font:500 13px/1.4 Manrope,sans-serif;color:var(--mute);margin-top:4px}
 .conv tbody tr:last-child td{border-bottom:none}
 .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:18px;margin-top:22px}
 .scroll .conv{margin-top:0}
@@ -197,16 +204,16 @@ section{padding-top:clamp(48px,7vw,88px)}
 <h2>Lectura en litros</h2>
 <p style="color:var(--mute);max-width:62ch">Conversión con el galón estadounidense (1 gal = 3,785 L). La pantalla da «mpg» sin indicar si son millas terrestres o náuticas: eso depende de su configuración.</p>
 <div class="scroll"><table class="conv">
-<thead><tr><th>Lectura</th><th>En la pantalla</th><th>En litros</th><th>Para qué sirve</th></tr></thead>
+<thead><tr><th>Lectura</th><th>Tanques llenos · 19:03</th><th>Llegada · 16:30</th><th>Para qué sirve</th></tr></thead>
 <tbody>
-<tr><td data-l="Lectura">Combustible restante</td><td data-l="En la pantalla">139 gal</td><td data-l="En litros" class="big">≈ 526 L</td><td data-l="Para qué sirve">Lo que queda en los dos tanques</td></tr>
-<tr><td data-l="Lectura">Tasa media</td><td data-l="En la pantalla">9 gal/h</td><td data-l="En litros" class="big">≈ 34 L/h</td><td data-l="Para qué sirve">Consumo promedio del viaje</td></tr>
-<tr><td data-l="Lectura">Consumo medio</td><td data-l="En la pantalla">1.1 mpg</td><td data-l="En litros" class="big">≈ 3,4 L por milla</td><td data-l="Para qué sirve">Cuánto gasta el barco por milla</td></tr>
-<tr><td data-l="Lectura">Tasa total ahora</td><td data-l="En la pantalla">0.4 gal/h</td><td data-l="En litros" class="big">≈ 1,5 L/h</td><td data-l="Para qué sirve">Consumo en ese instante (barco parado)</td></tr>
-<tr><td data-l="Lectura">Nivel de tanques</td><td data-l="En la pantalla">46 % · 54 %</td><td data-l="En litros" class="big">46 % · 54 %</td><td data-l="Para qué sirve">Porcentaje de cada tanque</td></tr>
+<tr><td data-l="Lectura">Combustible restante</td><td data-l="Tanques llenos" class="big">≈ 988 L<small>261 gal</small></td><td data-l="Llegada" class="big">≈ 526 L<small>139 gal</small></td><td data-l="Para qué sirve">Lo que hay en los dos tanques</td></tr>
+<tr><td data-l="Lectura">Nivel de tanques</td><td data-l="Tanques llenos" class="big">90 % · 97 %</td><td data-l="Llegada" class="big">46 % · 54 %</td><td data-l="Para qué sirve">Porcentaje de cada tanque (rojo · verde)</td></tr>
+<tr><td data-l="Lectura">Tasa total en ese momento</td><td data-l="Tanques llenos" class="big">0 L/h<small>0.0 gal/h</small></td><td data-l="Llegada" class="big">≈ 1,5 L/h<small>0.4 gal/h</small></td><td data-l="Para qué sirve">Consumo instantáneo</td></tr>
+<tr><td data-l="Lectura">Tasa media</td><td data-l="Tanques llenos" class="big">≈ 34 L/h<small>9 gal/h</small></td><td data-l="Llegada" class="big">≈ 34 L/h<small>9 gal/h</small></td><td data-l="Para qué sirve">Consumo promedio desde el último reinicio</td></tr>
+<tr><td data-l="Lectura">Consumo medio</td><td data-l="Tanques llenos" class="big">≈ 3,4 L/milla<small>1.1 mpg</small></td><td data-l="Llegada" class="big">≈ 3,4 L/milla<small>1.1 mpg</small></td><td data-l="Para qué sirve">Cuánto gasta el barco por milla</td></tr>
 </tbody>
 </table></div>
-<p class="note">Otra foto de la misma pantalla, a las 19:03 de un día sin fecha confirmada, marca 261 gal (≈ 988 L) con los tanques en 90 % y 97 %. Ver pendiente P08.</p>
+<p class="note">Entre las dos lecturas hay 122 gal de diferencia (≈ 462 L). La foto de las 19:03 es con los tanques llenos, según Luis; su fecha está por confirmar (P08). La tasa media y el consumo medio son iguales en las dos fotos. El tanque flexible de 500 L de la proa no aparece en esta pantalla.</p>
 </div>
 </section>
 
@@ -252,7 +259,7 @@ section{padding-top:clamp(48px,7vw,88px)}
 </div>
 <div class="pics">
 <figure><img src="foto-1630.jpg" alt="Pantalla de motores a las 16:30 del 30 de diciembre, 139 galones" loading="eager"><figcaption>A · Foto original, 30 dic 16:30, llegada a Francisquí</figcaption></figure>
-<figure><img src="foto-1903.jpg" alt="Pantalla de motores a las 19:03, 261 galones, tanques 90 y 97 por ciento" loading="eager"><figcaption>A · Foto original, 19:03, fecha por confirmar</figcaption></figure>
+<figure><img src="foto-1903.jpg" alt="Pantalla de motores a las 19:03, 261 galones, tanques 90 y 97 por ciento" loading="eager"><figcaption>A · Foto original, 19:03, tanques llenos (fecha por confirmar)</figcaption></figure>
 </div>
 </div>
 </section>
@@ -267,6 +274,25 @@ const bez=document.getElementById('bez'),btns=document.querySelectorAll('[data-v
 btns.forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.v;
 btns.forEach(x=>x.setAttribute('aria-pressed',x===b));
 bez.classList.toggle('numbered',v==='numbered');bez.classList.toggle('showphoto',v==='photo')}));
+const M={
+full:{rate:'0.0',fuel:'261',nr:[627.3,313.4],ng:[618.0,349.6],pr:'90',pg:'97',empty:'-----',ef:34,key:'----.-f',clock:true,photo:'foto-1903.jpg',
+alt:'Foto de la pantalla de motores Volvo Penta a las 19:03, con los tanques llenos',
+aria:'Recreación de la pantalla de motores Volvo Penta a las 19:03 con los tanques llenos: tasa total 0,0 gal por hora, 261 galones, tanques 90 y 97 por ciento, tasa media 9 gal por hora, 1,1 mpg; tiempo hasta vaciar sin dato',
+l2:'Consumo instantáneo de los dos motores: 0.0 gal/h, motores parados.',l5:'261 gal en los tanques (≈ 988 L).',l7:'Rojo 90 %, verde 97 %. Por la convención náutica, rojo sería babor y verde estribor: por confirmar.',l10:'Vacío: con la tasa en cero no se calcula.',l12:'Una tecla sin dato (----.-f), Waypoints, Información, Inicio (activa), Menú, Marcar y SOS. La hora aparece arriba a la derecha.'},
+arr:{rate:'0.4',fuel:'139',nr:[478.7,173.8],ng:[521.3,173.8],pr:'46',pg:'54',empty:'377',ef:54,key:'16:30',clock:false,photo:'foto-1630.jpg',
+alt:'Foto de la pantalla de motores Volvo Penta, 30 de diciembre a las 16:30, con reflejos del puesto de mando',
+aria:document.getElementById('scr').getAttribute('aria-label'),
+l2:'Consumo instantáneo de los dos motores: 0.4 gal/h, con el barco ya parado.',l5:'139 gal en los tanques (≈ 526 L).',l7:'Rojo 46 %, verde 54 %. Por la convención náutica, rojo sería babor y verde estribor: por confirmar.',l10:'377 h, calculado con la tasa instantánea (0.4 gal/h): solo vale con el barco parado.',l12:'Hora, Waypoints, Información, Inicio (activa), Menú, Marcar y SOS.'}};
+const $=i=>document.getElementById(i),mb=document.querySelectorAll('[data-m]');
+const setM=k=>{const d=M[k];$('s-rate').textContent=d.rate;$('s-fuel').textContent=d.fuel;$('s-pr').textContent=d.pr;$('s-pg').textContent=d.pg;
+$('s-empty').textContent=d.empty;$('s-empty').setAttribute('font-size',d.ef);$('s-key').textContent=d.key;
+$('s-nr').setAttribute('x2',d.nr[0]);$('s-nr').setAttribute('y2',d.nr[1]);$('s-ng').setAttribute('x2',d.ng[0]);$('s-ng').setAttribute('y2',d.ng[1]);
+$('s-clock').style.display=d.clock?'':'none';$('s-icon').setAttribute('transform',d.clock?'translate(820 30)':'translate(905 30)');
+$('s-photo').src=d.photo;$('s-photo').alt=d.alt;$('scr').setAttribute('aria-label',d.aria);
+['l2','l5','l7','l10','l12'].forEach(i=>$(i).textContent=d[i]);
+mb.forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===k))};
+mb.forEach(b=>b.addEventListener('click',()=>setM(b.dataset.m)));
+setM('arr');
 }
 </script>
 </body>

@@ -1,6 +1,6 @@
 ---
 name: cay-sarah-project-director
-description: Dirige el proyecto Cay Sarah (catamarán Aquila 44): úsala ante cualquier tarea de Cay Sarah, CAYSARAH o caysarah con archivos o fotos nuevas, identidad y diseño, documentación y equipos, renders e infografías, mantenimiento, o la app (Vite, Vercel, Supabase).
+description: Dirige el proyecto Cay Sarah (catamarán Aquila 44): úsala ante cualquier tarea de Cay Sarah, CAYSARAH o caysarah con archivos o fotos nuevas, identidad y diseño, documentación y equipos, renders, infografías o modelos 3D del barco, mantenimiento, o la app (Vite, Vercel, Supabase).
 ---
 
 # Cay Sarah · director del proyecto
@@ -16,12 +16,14 @@ El estándar: identidad consistente, información confiable, documentación visu
    - `docs/proyecto/fuentes.md`: de dónde sale cada dato.
    - `docs/proyecto/pendientes.md`: lo que falta verificar o decidir.
    - `docs/proyecto/decisiones.md`: decisiones tomadas y por qué.
+   - `docs/proyecto/modelo-3d.md`: forma, medidas y aspecto del barco para el modelo 3D.
    - `docs/design/identidad.md` y `docs/design/tokens.css`: sistema visual.
 2. Lee la referencia que toque a la tarea:
    - Contexto, personas y reglas de alcance: [references/contexto-decisiones.md](references/contexto-decisiones.md)
    - Identidad, tipografía, retícula y lenguaje glass: [references/identidad-diseno.md](references/identidad-diseno.md)
    - Fichas de equipos, renders, tableros y comparativas: [references/inventario-modificaciones.md](references/inventario-modificaciones.md)
    - Estados de evidencia, procedencia y datos pendientes: [references/fuentes-evidencia.md](references/fuentes-evidencia.md)
+   - Modelo 3D del barco y mejora de realismo por fases: [references/visualizacion-3d.md](references/visualizacion-3d.md)
    - App, Supabase, Vercel, rendimiento y publicación: [references/desarrollo-publicacion.md](references/desarrollo-publicacion.md)
 
 ## Flujo para cada información nueva
@@ -45,6 +47,7 @@ Aplica este flujo cuando recibas una foto, video, nota, factura, manual o docume
 - Unidades del barco: litros y °C. Títulos con la fuente del logo.
 - Respeta los logos originales: no los redibujes ni los reemplaces.
 - No muestres códigos de acceso, claves, documentos personales ni secretos en reportes o páginas.
+- En 3D, modela solo lo que tiene evidencia de Cay Sarah, marca lo no verificado, y al mejorar el realismo no cambies composición, cámara, modelos ni animación.
 - Una recreación visual no es un plano técnico; no conviertas una propuesta en instrucción para modificar sistemas físicos.
 - No afirmes que probaste, publicaste o generaste algo que no ejecutaste.
 

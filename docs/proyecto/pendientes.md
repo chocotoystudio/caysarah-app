@@ -14,3 +14,4 @@
 | P10 | Viaje de prueba a Manaré (22 nov) | Sigue «En curso» en la app | Luis | Decidir borrarlo o cerrarlo |
 | P11 | Documentos del barco en HEIC | No revisados; pueden tener datos personales | Luis | Indicar cuáles revisar para la ficha |
 | P12 | Origen de la entrada de AC en VRM («Grid») | Puede ser muelle o generador | Capitán | Confirmar a qué entrada va el generador |
+| P13 | Referencias de forma para el modelo 3D | Solo hay vistas oblicuas del video de salida | Capitán / Luis | Fotos de perfil de babor y estribor, proa, popa y una toma cenital o de dron |

@@ -28,8 +28,8 @@ export default defineConfig({
         globPatterns: ["**/*.{js,css,html,svg,png,jpg,woff2}"],
         navigateFallback: "/index.html",
         // El informe del viaje 1 es una página aparte para compartir: no se precarga ni la toma el service worker.
-        navigateFallbackDenylist: [/^\/viaje-1\//],
-        globIgnores: ["viaje-1/**"],
+        navigateFallbackDenylist: [/^\/viaje-1\//, /^\/fichas\//],
+        globIgnores: ["viaje-1/**", "fichas/**"],
         importScripts: ["/sw-avisos.js"],
         runtimeCaching: [
           { urlPattern: /^https:\/\/fonts\.(googleapis|gstatic)\.com\/.*/i, handler: "CacheFirst", options: { cacheName: "fuentes", expiration: { maxEntries: 20, maxAgeSeconds: 31536000 } } },

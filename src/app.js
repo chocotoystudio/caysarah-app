@@ -435,7 +435,10 @@ function vBarco(){const b=S.barco||{};const fin=FIN();
     <section class="card"><div class="ch"><div><h2>Radio y navegación</h2><p class="sub">Certificado de seguridad radiotelefónica</p></div>${db&&fin?`<button class="btn sm" data-act="equipo">Añadir</button>`:""}</div>
       ${X().equipos.length?[...X().equipos].sort((a,c)=>(+a.orden||99)-(+c.orden||99)).map(q=>`<div class="vc"><div><span class="vt">${esc(q.elemento)}</span><small>${[[q.fabricante,q.modelo].filter(Boolean).join(" "),q.potencia,q.frecuencia].filter(Boolean).map(esc).join(" · ")||"Sin datos"}</small>${db&&fin?`<span style="display:flex;gap:12px"><button class="link" data-qeq="${esc(q.id)}">Editar</button><button class="link danger" data-del="equipos/${esc(q.id)}">Eliminar</button></span>`:""}</div></div>`).join(""):`<p class="empty">VHF, AIS, radar, EPIRB, GPS…</p>`}</section>
   </div>
+  ${vFichas()}
   ${vManual()}`}
+const FICHAS=[{t:"Pantalla de motores",d:"Volvo Penta EVC · recreación, diagrama y lectura en litros",u:"/fichas/pantalla-motores/index.html",img:"/fichas/pantalla-motores/foto-1630.jpg"},{t:"Viaje N.º 1 · Los Roques",d:"Informe interactivo con ruta, combustible y logística",u:"/viaje-1/index.html",img:"/viaje-1/poster.jpg"}];
+function vFichas(){return `<section class="card fichas"><div class="ch"><div><h2 class="vt">Fichas visuales</h2><p class="sub">Equipos e informes del barco, con su evidencia</p></div></div><div class="fgrid">${FICHAS.map(f=>`<a class="ficha" href="${f.u}"><img src="${f.img}" alt="" loading="lazy" width="320" height="200"><span><b>${esc(f.t)}</b><small>${esc(f.d)}</small></span></a>`).join("")}</div></section>`}
 /* ---------- manual del fabricante ---------- */
 const lista=L=>`<ul class="mlist">${L.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
 function vManual(){const M=MANUAL,falta=fichaManual().length;

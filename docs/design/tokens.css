@@ -1,0 +1,22 @@
+/* Cay Sarah · tokens de diseño. Ver docs/design/identidad.md para el estado de cada valor. */
+:root{
+  /* Marca */
+  --cs-navy:#13213A; --cs-navy-2:#1D2E4D; --cs-white:#FFFFFF;
+  --cs-sand:#C9B48C; --cs-sand-soft:#EFE7D8; --cs-sea:#2A8C88;
+  --cs-turquoise:#3FD3C2; --cs-coral:#FF8A5C;
+  /* Estados */
+  --cs-ok:#1E8A64; --cs-warn:#B7791F; --cs-bad:#B4532A;
+  /* Tipografía */
+  --cs-display:"Michroma","Eurostile",system-ui,sans-serif;
+  --cs-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --cs-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --cs-title-xl:clamp(28px,4.6vw,56px); --cs-title-l:clamp(22px,3vw,36px); --cs-title-m:clamp(16px,1.8vw,20px);
+  --cs-label:12px; --cs-body-size:16px; --cs-data:clamp(28px,4vw,48px);
+  /* Espacio y forma */
+  --cs-gutter:clamp(16px,3vw,48px); --cs-max:1240px;
+  --cs-r-s:10px; --cs-r-m:16px; --cs-r-l:24px;
+  /* Glass */
+  --cs-glass-light:rgba(255,255,255,.78); --cs-glass-dark:rgba(13,26,46,.66);
+  --cs-glass-border:rgba(255,255,255,.16); --cs-glass-blur:14px;
+  --cs-shadow:0 18px 40px -18px rgba(8,18,34,.45);
+}

@@ -301,7 +301,9 @@ section{padding:clamp(64px,9vw,120px) 0 0}
 .pn span{display:block;margin-top:8px;color:var(--mute);font-size:15px}
 .meals{background:var(--deep);border:1px solid var(--line);border-radius:24px;padding:24px}
 .meals h3{font-size:19px;text-transform:uppercase}
-.mgrid{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:5px;margin:18px 0 10px}
+.mgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;margin:18px 0 12px;max-width:460px}
+.mgrid i.c,.mleg i.c{background:var(--t2)}
+.mleg{display:flex;gap:20px;color:var(--mute);font-size:14px}.mleg i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--t1);margin-right:8px}
 .mgrid i{aspect-ratio:1;border-radius:50%;background:var(--t1);opacity:.9}
 .mdays{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
 </style>
@@ -313,14 +315,15 @@ section{padding:clamp(64px,9vw,120px) 0 0}
 <div class="pn">
 <div><b style="color:var(--t1)">+40</b><span>bolsas de hielo refrigeradas</span></div>
 <div><b>15</b><span>días de autonomía en Los Roques</span></div>
-<div><b>12</b><span>comidas al día, en promedio</span></div>
+<div><b>12</b><span>comidas diarias: 8 pasajeros y 4 tripulación</span></div>
 <div><b style="color:var(--t2)">−25 %</b><span>de insumos, para no cargar de más</span></div>
 </div>
 <div class="meals">
-<h3>180 comidas planificadas</h3>
-<p style="margin:6px 0 0;color:var(--mute);font-size:15px">Cada columna es un día en Los Roques; cada punto, una comida.</p>
-<div class="mgrid" id="mgrid" role="img" aria-label="15 días por 12 comidas al día, 180 comidas"></div>
-<div class="mdays"><span>Día 1</span><span>Día 8</span><span>Día 15</span></div>
+<h3>12 comidas diarias</h3>
+<p style="margin:6px 0 0;color:var(--mute);font-size:15px">8 de pasajeros y 4 de tripulación, durante 15 días en Los Roques.</p>
+<div class="mgrid" id="mgrid" role="img" aria-label="12 comidas diarias: 8 de pasajeros y 4 de tripulación"></div>
+<div class="mleg"><span><i></i>8 pasajeros</span><span><i class="c"></i>4 tripulación</span></div>
+
 </div>
 </div>
 </div>
@@ -448,7 +451,7 @@ h+=S.map(([c,d,p])=>`<polyline points="${p.map(([t,v])=>x(t)+','+y(v)).join(' ')
 h+=`<text x="${x(2)+12}" y="${y(98)-4}" font-size="16" font-weight="600" fill="#FF6F6F">98 %</text><text x="${x(2)-12}" y="${y(89)+5}" font-size="16" font-weight="600" fill="#5FE0A0" text-anchor="end">89 %</text><text x="${x(18)+10}" y="${y(47)+10}" font-size="16" font-weight="600" fill="#FF6F6F">47</text><text x="${x(18)+10}" y="${y(52)-2}" font-size="16" font-weight="600" fill="#5FE0A0">52</text>`;
 tk.innerHTML=h;
 
-document.getElementById('mgrid').innerHTML='<i></i>'.repeat(180);
+document.getElementById('mgrid').innerHTML='<i></i>'.repeat(8)+'<i class="c"></i>'.repeat(4);
 
 const R={1:P.filter(p=>p.leg===1).slice(1),2:P.filter(p=>p.leg===2)};
 const lb=document.getElementById('lb'),t1=document.getElementById('tb1'),t2=document.getElementById('tb2');
